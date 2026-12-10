@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stat Verdict Case Study | Daniel Romeyn</title>
     <meta property="og:title" content="Stat Verdict Case Study | Daniel Romeyn">
-    <meta property="og:description" content="How radical simplicity and a two-path UX redesign turned a 3-second bounce into 12-minute engaged sessions.">
+    <meta property="og:description" content="A five-part AI product case study: the problem, solution, execution, results, and what live usage data is teaching us.">
     <meta property="og:image" content="https://www.statverdict.com/horadric-thumb.jpg">
     <meta property="og:url" content="https://www.danielromeyn.com/statverdict-case-study.html">
     <meta property="og:type" content="website">
@@ -862,6 +862,143 @@
             .outcome-stats { gap: 10px; }
             .outcome-card { min-width: 120px; }
         }
+
+        /* ── Section nav (5-part jump links) ── */
+        .section-nav {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 66px;
+            z-index: 50;
+            background: rgba(255,255,255,0.96);
+            border-bottom: 1px solid #e6ebf1;
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+        }
+        .section-nav .container {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            scrollbar-width: none;
+        }
+        .section-nav .container::-webkit-scrollbar { display: none; }
+        .section-nav a {
+            flex: 0 0 auto;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            background: var(--lighter-blue);
+            border-radius: var(--radius-pill);
+            padding: 8px 16px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .section-nav a span { color: var(--primary); margin-right: 4px; }
+        .section-nav a:hover { background: var(--primary); color: #fff; }
+        .section-nav a:hover span { color: #fff; }
+        .case-block { scroll-margin-top: 140px; }
+        @media (max-width: 768px) {
+            .outcome-stats { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+            .outcome-card { min-width: 0 !important; padding: 16px 10px !important; }
+            .outcome-card .oc-num { font-size: 1.6rem !important; }
+            .outcome-card .oc-lbl { font-size: 0.7rem !important; }
+        }
+
+        /* ── Results panels ── */
+        .period-note { font-size: 0.85rem; color: var(--grey-text); margin-top: -6px; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .result-panel {
+            background: #fff;
+            border: 1px solid #e6ebf1;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+        .rp-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--dark-blue);
+            margin-bottom: 12px;
+        }
+        .rp-note { font-size: 0.92rem; color: #555; margin: 0; }
+        .grade-bar {
+            display: flex;
+            gap: 2px;
+            height: 30px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .grade-bar span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #fff;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .g-s { background: #2e5a9a; }
+        .g-a { background: var(--primary); }
+        .g-b { background: #9fb3dc; }
+        .g-c { background: #c4cfe6; color: var(--dark-blue) !important; }
+        .g-d { background: #dfe5f1; color: var(--dark-blue) !important; }
+        .g-keep { background: var(--accent-green); }
+        .g-salv { background: #b0b8c1; }
+
+        /* ── Mini bar charts ── */
+        .mini-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 110px;
+            margin: 10px 0 12px;
+        }
+        .mini-bars .mb {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .mini-bars .mb span {
+            width: 100%;
+            max-width: 40px;
+            border-radius: 4px 4px 0 0;
+            order: 2;
+        }
+        .mini-bars .mb em {
+            font-style: normal;
+            font-weight: 700;
+            font-size: 0.8rem;
+            order: 1;
+            margin-bottom: 2px;
+        }
+        .mini-bars .mb small {
+            order: 3;
+            font-size: 0.68rem;
+            color: var(--grey-text);
+            margin-top: 4px;
+            white-space: nowrap;
+        }
+        .data-item.pos .mini-bars span { background: var(--accent-green); }
+        .data-item.neg .mini-bars span { background: var(--accent-red); }
+        .mini-bars .mb.partial span { opacity: 0.45; }
+        .data-item.pos .mini-bars em { color: var(--accent-green); }
+        .data-item.neg .mini-bars em { color: var(--accent-red); }
     </style>
 </head>
 
@@ -880,13 +1017,13 @@
     <!-- ══ HERO ══ -->
     <section class="case-hero">
         <div class="container">
-            <span class="tag">UX Strategy &amp; Product Design</span>
+            <span class="tag">Featured AI Product Case Study</span>
             <h1>Stat Verdict: Designing for <span>Flow State</span></h1>
-            <p class="subtitle">How radical simplicity and a data-driven two-path redesign transformed a 3-second bounce into 12-minute engaged sessions &mdash; with zero paid marketing.</p>
+            <p class="subtitle">An AI loot analyzer for Diablo 4 players &mdash; from a 3-second bounce problem, to a reliable live product, to what real usage data is teaching us now.</p>
             <div class="meta-strip">
                 <span class="meta-pill"><i class="fas fa-user"></i> Lead Product Designer &amp; Developer</span>
                 <span class="meta-pill"><i class="fas fa-calendar-alt"></i> Jan 2025 &ndash; Present</span>
-                <span class="meta-pill"><i class="fas fa-code"></i> Vanilla JS &middot; Gemini API</span>
+                <span class="meta-pill"><i class="fas fa-code"></i> Vanilla JS &middot; Gemini API &middot; Vercel</span>
                 <span class="meta-pill"><i class="fas fa-gamepad"></i> Diablo 4 / ARPG</span>
             </div>
         </div>
@@ -897,259 +1034,318 @@
         <div class="container">
             <div class="stats-grid">
                 <div class="stat-block">
-                    <span class="number">498</span>
-                    <span class="label">Organic Users (V0)</span>
-                </div>
-                <div class="stat-block">
                     <span class="number">12m 47s</span>
-                    <span class="label">Avg. Engaged Session</span>
+                    <span class="label">Engaged Session (V0)</span>
                 </div>
                 <div class="stat-block">
-                    <span class="number">55+</span>
-                    <span class="label">V1 Users (First 48hrs)</span>
+                    <span class="number">375</span>
+                    <span class="label">Scans, Last 30 Days</span>
                 </div>
                 <div class="stat-block">
-                    <span class="number">2</span>
-                    <span class="label">Distinct UX Paths</span>
+                    <span class="number">97%</span>
+                    <span class="label">Scans Completed</span>
+                </div>
+                <div class="stat-block">
+                    <span class="number">0</span>
+                    <span class="label">Outages, Last 30 Days</span>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- ══ SECTION NAV ══ -->
+    <nav class="section-nav" aria-label="Case study sections">
+        <div class="container">
+            <a href="#problem"><span>01</span> Problem</a>
+            <a href="#solution"><span>02</span> Solution</a>
+            <a href="#execution"><span>03</span> Execution</a>
+            <a href="#results"><span>04</span> Results</a>
+            <a href="#learning"><span>05</span> What We&rsquo;re Learning</a>
+        </div>
+    </nav>
+
     <!-- ══ BODY ══ -->
     <main class="case-body">
         <div class="container">
 
-            <!-- ── 01 PROJECT OVERVIEW ── -->
-            <div class="case-block fade-in">
+            <!-- ── 01 THE PROBLEM ── -->
+            <div class="case-block fade-in" id="problem">
                 <div class="section-label">
                     <span class="num">01</span>
-                    <h2>Project Overview</h2>
+                    <h2>The Problem: The Cognitive Load of Loot</h2>
                 </div>
-                <p>Stat Verdict (originally launched as Horadric AI) is a browser-based, AI-powered loot analysis tool built for players of Diablo 4 and similar Action RPGs. The product uses Google&rsquo;s Gemini API to evaluate item screenshots and return a clear, plain-language verdict &mdash; eliminating the manual stat-checking process that pulls players out of gameplay.</p>
-                <p>This case study documents the full design arc: from an initial V0 proof-of-concept that validated market demand, through a data-identified friction crisis, to a redesigned V1 built on radical simplicity &mdash; a streamlined, two-path UI that puts the right answer in front of the right user in under two seconds.</p>
-                <div class="overview-grid">
-                    <div class="overview-card">
-                        <div class="oc-label">Role</div>
-                        <div class="oc-value">Lead Product Designer &amp; Developer &mdash; end-to-end from research to production deployment</div>
-                    </div>
-                    <div class="overview-card">
-                        <div class="oc-label">Timeline</div>
-                        <div class="oc-value">Jan 2025 &ndash; Present &mdash; Started on a Friday night, iterated to V1 &amp; ongoing</div>
-                    </div>
-                    <div class="overview-card">
-                        <div class="oc-label">Tech Stack</div>
-                        <div class="oc-value">Vanilla JS &middot; Google Gemini API (2.5 Flash) &middot; Local Storage &middot; Mobile-First HTML/CSS</div>
-                    </div>
-                    <div class="overview-card">
-                        <div class="oc-label">Design Tools</div>
-                        <div class="oc-value">Figma &middot; Google Analytics &middot; User session review &middot; Reddit community testing</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ── 02 THE CHALLENGE ── -->
-            <div class="case-block fade-in">
-                <div class="section-label">
-                    <span class="num">02</span>
-                    <h2>The Challenge: Cognitive Load of Loot</h2>
-                </div>
-                <p>Diablo 4 is a game of relentless decision-making. Every hour of gameplay produces dozens of item drops, each containing 5&ndash;8 layered statistics that interact with a player&rsquo;s class, active skill build, paragon board investments, and current seasonal mechanics. The sheer volume and complexity creates a well-documented behavioral pattern: <strong>Analysis Paralysis</strong>.</p>
-                <p>Rather than engage with the complexity, players default to a single coping behavior: hoarding everything, deciding nothing, and stalling their own progression entirely. Existing third-party tools required players to manually transcribe stat values into calculators, demanding a context-switch that pulled them completely out of the game. The friction was the product.</p>
+                <p>Diablo 4 is a game of relentless decision-making. Every hour of play produces dozens of item drops, each with 5&ndash;8 layered stats that interact with a player&rsquo;s class, skill build, paragon board, and the current season&rsquo;s mechanics. The volume and complexity create a well-known pattern: <strong>analysis paralysis</strong>.</p>
+                <p>Rather than engage with the complexity, players hoard everything, decide nothing, and stall their own progression. Existing third-party tools asked players to type stat values into calculators by hand &mdash; a context switch that pulled them out of the game entirely. The friction <em>was</em> the product.</p>
 
                 <div class="pull-quote">
-                    <p>&ldquo;Players weren&rsquo;t confused about what the stats meant. They were paralyzed by the mental effort required to evaluate what those stats meant <em>for them, right now.</em>&rdquo;</p>
+                    <p>&ldquo;Players weren&rsquo;t confused about what the stats meant. They were paralyzed by the effort of working out what those stats meant <em>for them, right now.</em>&rdquo;</p>
                 </div>
 
-                <p>The core UX problem was not a lack of information &mdash; it was an absence of <em>actionable clarity</em>. The opportunity: replace cognitive effort with a confident, instantaneous verdict. The image below shows exactly what that verdict looks like &mdash; item identified, tier assigned, recommendation delivered, actions surfaced.</p>
-
-                <!-- image%2034.jpg: The Analysis Results panel showing "Harlequin Crest / mythic / KEEP / S-Tier"
-                     with Recent Scans history. This is the core product output — the verdict card itself.
-                     Placed here to show what we're designing toward: the answer the user actually needs. -->
-                <div class="img-phone">
-                    <img src="image%2034.jpg" alt="Horadric AI Analysis Results panel showing Harlequin Crest evaluated as S-Tier KEEP with Copy for Discord, Check Price, and Search Trade actions" loading="lazy">
-                    <div class="cap">The Visual Verdict output &mdash; item name, mythic rarity, binary recommendation (KEEP), tier score (S-Tier), and a plain-language insight. Scan history is logged automatically. This is the moment that replaces 15 minutes of manual research.</div>
-                </div>
+                <p>The core UX problem was not a lack of information &mdash; it was an absence of <em>actionable clarity</em>. The opportunity: replace minutes of mental math with one confident verdict, delivered fast enough that the player never leaves flow state.</p>
             </div>
 
-            <!-- ── 03 THE STRATEGY ── -->
-            <div class="case-block fade-in">
+            <!-- ── 02 THE SOLUTION ── -->
+            <div class="case-block fade-in" id="solution">
                 <div class="section-label">
-                    <span class="num">03</span>
-                    <h2>The Strategy: Clarifying Intent</h2>
+                    <span class="num">02</span>
+                    <h2>The Solution: One Screenshot, One Verdict</h2>
                 </div>
-                <p>The initial V0 beta launched with a single all-purpose scanner. Users uploaded a screenshot, the AI analyzed the item, a result was displayed. Simple in concept &mdash; but the entry experience was burdened with complexity: API key configuration, class selection, loadout management options, and a dense landing screen presenting too many choices before the user had experienced any value.</p>
-                <p>Google Analytics revealed the problem precisely. Two distinct user populations were emerging within the same interface, each arriving with a fundamentally different question in mind:</p>
+                <p>Stat Verdict (originally launched as <strong>Horadric AI</strong>) is a browser-based tool that reads an item screenshot with Google&rsquo;s Gemini vision model and returns a plain-language verdict: a grade from S to D, a <strong>Keep</strong> or <strong>Salvage</strong> call, and a short reason tied to the player&rsquo;s class and build. No calculators, no typing, no account.</p>
+
+                <!-- image%2034.jpg: The verdict card — Harlequin Crest / mythic / KEEP / S-Tier. -->
+                <div class="img-phone">
+                    <img src="image%2034.jpg" alt="Stat Verdict analysis result showing Harlequin Crest evaluated as S-Tier KEEP with Copy for Discord, Check Price, and Search Trade actions" loading="lazy">
+                    <div class="cap">The verdict card &mdash; item name, rarity, a binary recommendation (KEEP), a tier grade (S), and a plain-language insight. This is the moment that replaces 15 minutes of manual research.</div>
+                </div>
+
+                <p>Early analytics showed two kinds of player arriving with two different questions, so the product splits into two clearly named paths from the very first screen:</p>
 
                 <div class="path-grid">
                     <div class="path-card analyze">
                         <span class="path-badge">Speed Intent</span>
                         <div class="path-icon"><i class="fas fa-bolt"></i></div>
                         <h3>Analyze Path</h3>
-                        <p>The mid-session user who wants one answer: <strong>&ldquo;Keep or Salvage?&rdquo;</strong> They need a verdict in under 2 seconds and have zero tolerance for friction. Every extra tap is a failure state.</p>
+                        <p>The mid-session player who wants one answer: <strong>&ldquo;Keep or salvage?&rdquo;</strong> They need a verdict in seconds and have zero tolerance for friction. Every extra tap is a failure state.</p>
                     </div>
                     <div class="path-card compare">
                         <span class="path-badge">Context Intent</span>
                         <div class="path-icon"><i class="fas fa-balance-scale"></i></div>
                         <h3>Compare Path</h3>
-                        <p>The deliberate user who asks: <strong>&ldquo;Is this an upgrade over what I&rsquo;m wearing?&rdquo;</strong> They need side-by-side stat delta visualization before committing to a change.</p>
+                        <p>The deliberate player who asks: <strong>&ldquo;Is this an upgrade over what I&rsquo;m wearing?&rdquo;</strong> They need a side-by-side stat comparison before committing to a change.</p>
                     </div>
                 </div>
 
-                <p>Combining these two intents into a single interface was the root cause of the bounce rate. Users arriving with a fast &ldquo;Keep or Salvage?&rdquo; question were hitting the same decision fatigue they were trying to escape. The strategic pivot was surgical: <strong>separate the two flows entirely</strong> and let user intent drive the first interaction. The redesigned entry screen makes this split immediately visible.</p>
-
-                <!-- image%2033.jpg: First-run onboarding tooltip ("Welcome to Horadric AI! 1/8")
-                     overlaying the scanner with Analyze Item / Compare Item / Try Demo buttons visible beneath.
-                     Shows the exact moment a new user encounters the two-path structure with contextual guidance. -->
-                <div class="img-phone">
-                    <img src="image%2033.jpg" alt="Horadric AI first-run onboarding tooltip reading Welcome to Horadric AI overlaying the scanner entry with Analyze Item, Compare Item, and Try Demo buttons" loading="lazy">
-                    <div class="cap">First-run onboarding (step 1 of 8) introduces users to the tool before they scan. The two primary paths &mdash; Analyze Item and Compare Item &mdash; are visible beneath, with Try Demo as a zero-commitment fallback for hesitant new users.</div>
-                </div>
-
-                <h3>The Pivot: From One Button to Two Paths</h3>
+                <h3>Designed for a Phone in One Hand</h3>
+                <p>The target user is a console or PC player on a second screen &mdash; phone in hand, mid-session, with a loot drop waiting. Touch targets are oversized, the upload is the first interaction, and text is readable at arm&rsquo;s length.</p>
                 <ul class="case-list">
-                    <li><strong>Removed the loadout manager</strong> &mdash; a feature no V0 user was actually requesting, whose presence added visual complexity that raised perceived difficulty.</li>
-                    <li><strong>Eliminated the API key gate</strong> &mdash; requiring API key configuration before experiencing any value was the single largest source of the 3-second bounce, driving an 80% drop-off rate in V0. A frictionless Demo Mode replaced it.</li>
-                    <li><strong>Separated Analyze and Compare into distinct, named entry points</strong> &mdash; users self-select their intent from the first screen, ensuring each flow is optimized for exactly one goal.</li>
-                    <li><strong>Migrated to Gemini 2.5 Flash</strong> &mdash; chosen for inference speed, keeping end-to-end analysis under the 2-second threshold required to compete with in-game momentum.</li>
+                    <li><strong>Browser-based, nothing to install</strong> &mdash; works on any device from a shared link.</li>
+                    <li><strong>Private by default</strong> &mdash; class preferences and scan history stay in the browser&rsquo;s local storage.</li>
+                    <li><strong>Value before setup</strong> &mdash; a demo mode lets new players see a real verdict before anything is asked of them.</li>
+                    <li><strong>Fast enough to stay in the game</strong> &mdash; Gemini 2.5 Flash keeps analysis at about 1.4 seconds on mobile.</li>
                 </ul>
             </div>
 
-            <!-- ── 04 THE SOLUTION ── -->
-            <div class="case-block fade-in">
+            <!-- ── 03 EXECUTION ── -->
+            <div class="case-block fade-in" id="execution">
                 <div class="section-label">
-                    <span class="num">04</span>
-                    <h2>The Solution: Zero-Friction Design</h2>
+                    <span class="num">03</span>
+                    <h2>Execution: From V0 to a Live Product</h2>
                 </div>
-                <p>The V1 design was built around one governing constraint: <strong>every element that did not directly serve the primary user action was removed.</strong> No dashboards, no navigation, no settings panels on the critical path. Just the scanner, the two paths, and the verdict.</p>
+                <p>I designed and built Stat Verdict end to end &mdash; research, UX, front-end, prompt design, and operations &mdash; and let behavioral data, not assumed personas, decide each next step.</p>
 
-                <h3>The Redesigned Scanner</h3>
-                <p>The V1 scanner presents users immediately with their choice: Analyze Item for a fast binary verdict, Compare Item for upgrade evaluation, or Try Demo for new users who want proof before commitment. The class selector and advanced options remain accessible but no longer obstruct the primary action. The screenshot upload zone is the dominant element &mdash; the first thing users see, the first thing they interact with.</p>
-
-                <!-- image%2036.jpg: V1 scanner with Harlequin Crest screenshot already loaded,
-                     showing the three-button entry: ANALYZE ITEM (red), COMPARE ITEM (red), TRY DEMO (grey).
-                     This is the core two-path UI as a returning user would encounter it. -->
-                <div class="img-phone">
-                    <img src="image%2036.jpg" alt="Horadric AI V1 scanner showing uploaded Harlequin Crest screenshot with Analyze Item, Compare Item, and Try Demo action buttons and Recent Scans history" loading="lazy">
-                    <div class="cap">The V1 scanner: screenshot loaded, class selected, three clear entry points. Analyze Item for speed, Compare Item for context, Try Demo for zero-commitment exploration. Scan history surfaces automatically for returning users.</div>
-                </div>
-
-                <h3>Mobile-First Architecture</h3>
-                <p>The target user is a console or PC gamer on a second screen &mdash; phone in hand, mid-session, with a loot drop waiting. Every layout decision was made for this context. Touch targets are oversized. The upload action is the first interaction. Text is scannable at arm&rsquo;s length. The tool runs entirely in-browser with no login, no account creation, and no server-side storage.</p>
-                <ul class="case-list">
-                    <li><strong>Browser-based, no install required</strong> &mdash; accessible on any device instantly via a shared URL.</li>
-                    <li><strong>Local Storage for privacy</strong> &mdash; class preferences and scan history stored client-side only. No data transmitted beyond the Gemini API call.</li>
-                    <li><strong>Demo Mode as default</strong> &mdash; new users experience full product value before being invited to configure an API key, not the reverse.</li>
-                    <li><strong>Sub-2 second analysis</strong> &mdash; Gemini 2.5 Flash keeps verdict delivery within the attention window of a user still actively playing.</li>
-                </ul>
-
-                <h3>The Stat Verdict.com Landing Experience</h3>
-                <p>V1 launched with a dedicated landing page separate from the scanner &mdash; communicating value proposition, supported game titles, and community traction before asking users to engage. This replaces the old pattern of dropping users directly into a configuration screen with no context.</p>
-
-                <!-- image%2031.jpg (left): Stat Verdict.com landing page with "Master Your ARPG Loot" hero,
-                         beta signup, and 10K+ items / 188 community members social proof.
-                     image%2032.jpg (right): Available Games section showing Diablo IV as LIVE
-                         with Horadric AI Season 11, feature list, and Path of Exile coming soon.
-                     Together they show the full V1 entry experience before the scanner. -->
-                <div class="img-pair">
-                    <div class="img-col">
-                        <img src="image%2031.jpg" alt="Stat Verdict V1 landing page showing Master Your ARPG Loot hero, early access beta signup, and social proof metrics: 10K items analyzed, 188 community members" loading="lazy">
-                        <div class="cap">V1 landing &mdash; value communicated before the scanner is presented. Social proof (10K+ items analyzed, 188 community members) builds trust before any configuration is requested.</div>
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="oc-label">Role</div>
+                        <div class="oc-value">Lead Product Designer &amp; Developer &mdash; end to end, from research to production</div>
                     </div>
-                    <div class="img-col">
-                        <img src="image%2032.jpg" alt="Stat Verdict Available Games section showing Diablo IV as Live with Horadric AI Season 11 feature list, and Path of Exile Universe coming soon" loading="lazy">
-                        <div class="cap">Game selection architecture &mdash; Diablo IV is live, expansion to Path of Exile and Immortal scoped for future releases. Platform framing positions Stat Verdict as an ARPG ecosystem, not a single-game tool.</div>
+                    <div class="overview-card">
+                        <div class="oc-label">Tech Stack</div>
+                        <div class="oc-value">Vanilla JS &middot; Google Gemini 2.5 Flash &middot; Local Storage &middot; Mobile-first HTML/CSS &middot; Vercel</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="oc-label">Measurement</div>
+                        <div class="oc-value">First-party scan records &middot; Google Analytics &middot; Search Console &middot; Daily uptime check</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="oc-label">Design Tools</div>
+                        <div class="oc-value">Figma &middot; Session review &middot; Reddit community testing</div>
                     </div>
                 </div>
-            </div>
-
-            <!-- ── 05 VALIDATION & OUTCOMES ── -->
-            <div class="case-block fade-in">
-                <div class="section-label">
-                    <span class="num">05</span>
-                    <h2>Validation &amp; Outcomes</h2>
-                </div>
-                <p>The redesign was driven entirely by a data-identified contradiction in V0 beta analytics &mdash; not intuition. Google Analytics surfaced two radically different user behaviors coexisting within the same product, and that contradiction became the strategic foundation for everything that followed.</p>
 
                 <ul class="phase-list">
                     <li>
                         <span class="phase-dot">1</span>
                         <div class="phase-content">
-                            <h3>V0 Beta &mdash; Proving Product-Market Fit</h3>
-                            <p>The initial version acquired <strong>nearly 500 active users</strong> through organic Reddit and social posts alone &mdash; zero paid marketing. This established that motivated demand existed. The audience was actively searching for a tool like this.</p>
+                            <h3>V0 Beta &mdash; Proving Demand</h3>
+                            <p>A single all-purpose scanner, shared on Reddit and social. It reached <strong>498 users with zero paid marketing</strong> &mdash; proof that players were actively looking for a tool like this.</p>
                         </div>
                     </li>
                     <li>
                         <span class="phase-dot">2</span>
                         <div class="phase-content">
-                            <h3>The Data Contradiction &mdash; Identifying the Friction</h3>
-                            <p>GA revealed two entirely different populations. <strong>60% of traffic</strong> bounced within <strong>3 seconds</strong> &mdash; never reaching core utility. The remaining <strong>40%</strong> who cleared the friction barrier stayed for an average of <strong>12 minutes and 47 seconds</strong>, scanning ~<strong>7 items per session</strong>. The product wasn&rsquo;t broken &mdash; the <em>entry</em> was.</p>
+                            <h3>The 48-Hour Pivot &mdash; Finding the Friction</h3>
+                            <p>Analytics showed two populations in the same interface. <strong>60% bounced within 3 seconds</strong>; the <strong>40%</strong> who got through stayed <strong>12 minutes 47 seconds</strong> and scanned about 7 items each. The product worked &mdash; the <em>entry</em> didn&rsquo;t. Within 48 hours I removed the API key gate, cut the loadout manager no one asked for, split Analyze and Compare into separate entry points, and moved to Gemini 2.5 Flash for speed.</p>
                         </div>
                     </li>
                     <li>
                         <span class="phase-dot">3</span>
                         <div class="phase-content">
-                            <h3>V1 Launch &mdash; Radical Simplicity Validated</h3>
-                            <p>Stat Verdict V1 launched with the streamlined two-path UI. Within <strong>24&ndash;48 hours</strong>, the product captured <strong>55+ active users</strong> with zero paid marketing, directly confirming that reducing entry friction translates into higher-quality user acquisition. End-to-end analysis measured at <strong>1.4 seconds average on mobile</strong> &mdash; fast enough to compete with in-game momentum. Beta users consistently reported the tool felt &ldquo;instant,&rdquo; the highest praise a utility competing with flow state can receive. Session data confirmed the two paths serve genuinely distinct modes: <strong>the Analyze path accounted for 78% of sessions</strong>, Compare for 22% &mdash; neither cannibalizing the other.</p>
+                            <h3>V1 Launch &mdash; Simplicity Validated</h3>
+                            <p>The two-path redesign drew <strong>55+ active users in its first 48 hours</strong>. The Analyze path took <strong>78% of sessions</strong> and Compare <strong>22%</strong> &mdash; two real modes, neither cannibalizing the other.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="phase-dot">4</span>
+                        <div class="phase-content">
+                            <h3>Running It &mdash; Reliability &amp; Instrumentation</h3>
+                            <p>Running a live product meant adding a daily health check on the site and its APIs, plus first-party scan records. That second piece mattered: Google Analytics sees only <strong>25&ndash;56% of real players</strong> because of ad blockers and declined consent, so the scan records are the source of truth.</p>
                         </div>
                     </li>
                 </ul>
 
-                <!-- image%2030.jpg: The GA analytics dashboard showing 12m 47s as dominant metric,
-                     with "The Friction Point" callout (3s bounce / 12m+ session) and
-                     "Organic Reach" (498 users / 100% organic social traffic).
-                     Wide landscape image — placed here as the primary data evidence. -->
-                <div class="img-wide">
-                    <img src="image%2030.jpg" alt="Google Analytics dashboard showing 12m 47s average engagement time with upward trend line, 3s bounce rate on V0 landing page, 12m+ session time on V1 UI, and 498 active users from 100 percent organic social traffic" loading="lazy">
-                    <div class="cap">Google Analytics &mdash; V0 Beta. The 12m 47s average engagement for users who cleared the friction barrier sits in stark contrast to the 3-second bounce for the majority. 498 active users, 100% organic social traffic, zero ad spend.</div>
-                </div>
-
-                <div class="data-callout">
-                    <div class="dc-title"><i class="fas fa-chart-bar"></i> The UX Dichotomy &mdash; V0 Beta Google Analytics</div>
-                    <div class="data-row">
-                        <div class="data-item neg">
-                            <div class="di-label">The Bouncers &mdash; 60% of Traffic</div>
-                            <div class="di-metric">3 sec</div>
-                            <div class="di-desc">Average engagement time before exit. These users never reached the core utility. Every second of their experience was friction, not value.</div>
-                        </div>
-                        <div class="data-item pos">
-                            <div class="di-label">The Core Users &mdash; 40% of Traffic</div>
-                            <div class="di-metric">12m 47s</div>
-                            <div class="di-desc">Average session duration, scanning ~7 items per visit. Flow-state numbers &mdash; a product that disappears and lets the task take over.</div>
-                        </div>
+                <!-- image%2036.jpg: V1 scanner with Analyze / Compare / Try Demo entry points. -->
+                <div class="img-pair">
+                    <div class="img-col">
+                        <img src="image%2033.jpg" alt="First-run onboarding tooltip overlaying the scanner with Analyze Item, Compare Item, and Try Demo buttons" loading="lazy">
+                        <div class="cap">First-run onboarding introduces the tool before the first scan, with Try Demo as a zero-commitment option.</div>
+                    </div>
+                    <div class="img-col">
+                        <img src="image%2036.jpg" alt="V1 scanner showing an uploaded Harlequin Crest screenshot with Analyze Item, Compare Item, and Try Demo buttons and Recent Scans history" loading="lazy">
+                        <div class="cap">The V1 scanner: screenshot loaded, class selected, three clear entry points, and scan history for returning players.</div>
                     </div>
                 </div>
 
-                <div class="pull-quote">
-                    <p>The 12-minute session data proved the core &ldquo;Analyze&rdquo; loop was already delivering exceptional value. The design challenge was removing every obstacle preventing the other 60% from reaching that same &ldquo;Aha!&rdquo; moment.</p>
+                <div class="img-pair">
+                    <div class="img-col">
+                        <img src="image%2031.jpg" alt="Stat Verdict landing page with Master Your ARPG Loot hero, early access signup, and community metrics" loading="lazy">
+                        <div class="cap">A dedicated landing page communicates value before asking players to do anything.</div>
+                    </div>
+                    <div class="img-col">
+                        <img src="image%2032.jpg" alt="Stat Verdict Available Games section showing Diablo IV as Live and Path of Exile coming soon" loading="lazy">
+                        <div class="cap">Game selection frames Stat Verdict as an ARPG platform rather than a single-game tool.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 04 RESULTS ── -->
+            <div class="case-block fade-in" id="results">
+                <div class="section-label">
+                    <span class="num">04</span>
+                    <h2>Results</h2>
+                </div>
+
+                <h3>Launch: Proving the Core Loop</h3>
+                <p>The V0 data proved the core &ldquo;Analyze&rdquo; loop delivered real value; the V1 redesign proved that removing friction brought more people to it.</p>
+
+                <div class="img-wide">
+                    <img src="image%2030.jpg" alt="Google Analytics dashboard showing 12m 47s average engagement time, a 3 second bounce on the V0 landing page, and 498 active users from organic social traffic" loading="lazy">
+                    <div class="cap">Google Analytics, V0 beta &mdash; a 12m 47s engaged session for players who cleared the friction barrier, against a 3-second bounce for the majority. 498 users, 100% organic.</div>
                 </div>
 
                 <div class="outcome-stats">
-                    <div class="outcome-card">
-                        <span class="oc-num">~500</span>
-                        <span class="oc-lbl">V0 Organic Users</span>
+                    <div class="outcome-card"><span class="oc-num">498</span><span class="oc-lbl">V0 Organic Users</span></div>
+                    <div class="outcome-card"><span class="oc-num">12m 47s</span><span class="oc-lbl">Engaged Session</span></div>
+                    <div class="outcome-card"><span class="oc-num">55+</span><span class="oc-lbl">V1 Users in 48 hrs</span></div>
+                    <div class="outcome-card"><span class="oc-num">1.4s</span><span class="oc-lbl">Avg Mobile Analysis</span></div>
+                </div>
+
+                <h3>Today: The Last 30 Days</h3>
+                <p class="period-note">Nov 10 &ndash; Dec 9, 2026 &middot; from Stat Verdict&rsquo;s own scan records unless noted</p>
+
+                <div class="outcome-stats">
+                    <div class="outcome-card"><span class="oc-num">375</span><span class="oc-lbl">Scans</span></div>
+                    <div class="outcome-card"><span class="oc-num">36</span><span class="oc-lbl">Players (32 New)</span></div>
+                    <div class="outcome-card"><span class="oc-num">61%</span><span class="oc-lbl">Scans with a Logged Decision</span></div>
+                    <div class="outcome-card"><span class="oc-num">69%</span><span class="oc-lbl">Scans with a Build Picked</span></div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-panel">
+                        <div class="rp-title">What players scanned &mdash; grades</div>
+                        <div class="grade-bar" role="img" aria-label="Grade distribution: S 129, A 131, B 44, C 47, D 24">
+                            <span class="g-s" style="flex:129">S</span>
+                            <span class="g-a" style="flex:131">A</span>
+                            <span class="g-b" style="flex:44">B</span>
+                            <span class="g-c" style="flex:47">C</span>
+                            <span class="g-d" style="flex:24">D</span>
+                        </div>
+                        <p class="rp-note">S 129 &middot; A 131 &middot; B 44 &middot; C 47 &middot; D 24. <strong>69% graded S or A</strong> &mdash; players bring the items they&rsquo;re already excited about.</p>
                     </div>
-                    <div class="outcome-card">
-                        <span class="oc-num">12m 47s</span>
-                        <span class="oc-lbl">Engaged Session Avg</span>
+                    <div class="result-panel">
+                        <div class="rp-title">Verdicts and what players did next</div>
+                        <div class="grade-bar" role="img" aria-label="Verdicts: 72 percent keep, 28 percent salvage">
+                            <span class="g-keep" style="flex:72">Keep 72%</span>
+                            <span class="g-salv" style="flex:28">Salvage 28%</span>
+                        </div>
+                        <p class="rp-note">Of scans with a logged next step: <strong>186 kept, 43 salvaged, 1 crafted</strong>. Half of all scans compared two items; half graded one.</p>
                     </div>
-                    <div class="outcome-card">
-                        <span class="oc-num">55+</span>
-                        <span class="oc-lbl">V1 Users in 48hrs</span>
+                    <div class="result-panel">
+                        <div class="rp-title">Who&rsquo;s scanning</div>
+                        <p class="rp-note">Top classes: <strong>Paladin 113</strong>, Barbarian 101, Sorcerer 65, Rogue 39. Usage is concentrated &mdash; <strong>8 players made 80% of all scans</strong>, and the busiest made 66.</p>
                     </div>
-                    <div class="outcome-card">
-                        <span class="oc-num">1.4s</span>
-                        <span class="oc-lbl">Avg Mobile Analysis</span>
+                    <div class="result-panel">
+                        <div class="rp-title">Reliability</div>
+                        <p class="rp-note"><strong>No outages</strong> &mdash; the daily check of the site and its APIs never failed &mdash; and no server errors in the last 7 days on Vercel. About <strong>10 of 375 scans failed</strong> (unclear images, network drops, non-game images). The most common issue: <strong>14% of scans</strong> worked but warned about a cropped screenshot.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 05 WHAT WE'RE LEARNING ── -->
+            <div class="case-block fade-in" id="learning">
+                <div class="section-label">
+                    <span class="num">05</span>
+                    <h2>What We&rsquo;re Learning While Building</h2>
+                </div>
+                <p>The honest read on the last 30 days: scans fell <strong>43%</strong> (661 to 375) and players fell <strong>59%</strong> (88 to 36) against the month before. The data says exactly where the drop is &mdash; and it isn&rsquo;t the product working less well.</p>
+
+                <div class="data-callout">
+                    <div class="dc-title"><i class="fas fa-chart-bar"></i> Visitors are rising while scans fall</div>
+                    <div class="data-row">
+                        <div class="data-item pos">
+                            <div class="di-label">Weekly visitors (Google Analytics)</div>
+                            <div class="mini-bars" aria-label="Weekly visitors: 66, 71, 79, 88">
+                                <div class="mb"><span style="height:75%"></span><em>66</em></div>
+                                <div class="mb"><span style="height:81%"></span><em>71</em></div>
+                                <div class="mb"><span style="height:90%"></span><em>79</em></div>
+                                <div class="mb"><span style="height:100%"></span><em>88</em></div>
+                            </div>
+                            <div class="di-desc">Four weeks in a row of growth; about 95% were first-time visitors. Google search impressions doubled, from 230 to 550 a week.</div>
+                        </div>
+                        <div class="data-item neg">
+                            <div class="di-label">Weekly players who scanned</div>
+                            <div class="mini-bars" aria-label="Weekly players: Nov 9 15, Nov 16 9, Nov 23 6, Nov 30 8, Dec 7 7 (partial week)">
+                                <div class="mb"><span style="height:100%"></span><em>15</em><small>Nov 9</small></div>
+                                <div class="mb"><span style="height:60%"></span><em>9</em><small>Nov 16</small></div>
+                                <div class="mb"><span style="height:40%"></span><em>6</em><small>Nov 23</small></div>
+                                <div class="mb"><span style="height:53%"></span><em>8</em><small>Nov 30</small></div>
+                                <div class="mb partial"><span style="height:47%"></span><em>7</em><small>Dec 7*</small></div>
+                            </div>
+                            <div class="di-desc">Down from 25&ndash;30 a week in mid-October. Season 16 launched Nov 30. *Partial week. The share of visitors who uploaded an item fell from 13.6% to 3.4%.</div>
+                        </div>
                     </div>
                 </div>
 
-                <h3>Key Design Learnings</h3>
+                <ul class="phase-list">
+                    <li>
+                        <span class="phase-dot">1</span>
+                        <div class="phase-content">
+                            <h3>The drop is in the first try, not the product</h3>
+                            <p>More people are arriving every week, and the scans that happen almost always work &mdash; 97% complete. What&rsquo;s falling is the share of visitors who try a scan at all. The next design problem sits <em>before</em> the scanner: getting a curious visitor to upload their first item.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="phase-dot">2</span>
+                        <div class="phase-content">
+                            <h3>Blog readers never become scanners</h3>
+                            <p>About <strong>62&ndash;66% of new visitors</strong> land on a blog post, and <strong>none of them uploaded</strong> in four weeks. Every upload came through the home page, Loadout, About, or Compare. Search is bringing readers; the content isn&rsquo;t yet a path into the product.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="phase-dot">3</span>
+                        <div class="phase-content">
+                            <h3>Few players come back</h3>
+                            <p>Only <strong>7 of 36 players</strong> scanned on more than one day, down from 14 the month before. A small core does most of the work &mdash; 8 players made 80% of scans &mdash; which makes them the best people to learn from about what brings someone back.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="phase-dot">4</span>
+                        <div class="phase-content">
+                            <h3>Own your measurement</h3>
+                            <p>If I had trusted Google Analytics alone, I&rsquo;d have seen as little as a quarter of real players. First-party scan records turned a vague &ldquo;usage is down&rdquo; into three specific, designable problems.</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="pull-quote">
+                    <p>Visitors rising while scans fall isn&rsquo;t a reliability problem or a value problem. It&rsquo;s an onboarding problem &mdash; and that&rsquo;s the kind of problem design can solve.</p>
+                </div>
+
+                <h3>Lessons That Still Hold</h3>
                 <ul class="case-list">
-                    <li><strong>Engagement time is a more meaningful signal than traffic volume.</strong> 12-minute sessions from 40% of users told a more important story than the raw 500-user headline.</li>
-                    <li><strong>Entry friction is not a feature problem &mdash; it is a trust problem.</strong> Asking users for API configuration before delivering value is asking for trust before earning it.</li>
-                    <li><strong>Separating user intents produces better experiences for everyone.</strong> The Analyze path captured 78% of sessions; Compare captured 22%. Neither mode compromised the other &mdash; proof that splitting intent is cleaner than combining it.</li>
-                    <li><strong>Speed is a design decision, not just an engineering one.</strong> The 1.4s average analysis time on mobile wasn&rsquo;t an accident &mdash; every layout and API choice was made to protect it. Users called the tool &ldquo;instant.&rdquo; That word is the goal.</li>
-                    <li><strong>Real data beats assumed personas.</strong> The two-path strategy was not derived from user interviews &mdash; it was derived from behavioral evidence in analytics. The data revealed who the users actually were.</li>
+                    <li><strong>Engagement depth beats traffic volume.</strong> 12-minute sessions from 40% of V0 users told a more important story than the 500-user headline &mdash; just as rising visitors today hide a falling try rate.</li>
+                    <li><strong>Entry friction is a trust problem.</strong> Asking for setup before showing value is asking for trust before earning it.</li>
+                    <li><strong>Separate intents, separate paths.</strong> Analyze and Compare each serve a real mode; today scans still split evenly between grading and comparing.</li>
+                    <li><strong>Speed is a design decision.</strong> The 1.4-second mobile analysis was protected by every layout and model choice. Players called it &ldquo;instant.&rdquo;</li>
                 </ul>
             </div>
 
