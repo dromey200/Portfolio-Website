@@ -428,6 +428,75 @@
             line-height: 1.5;
         }
 
+        /* UI evolution timeline */
+        .evo-strip {
+            list-style: none;
+            margin: 22px 0 6px;
+            padding: 4px 2px 14px;
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .evo-step {
+            scroll-snap-align: start;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .evo-era {
+            align-self: flex-start;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--primary);
+            background-color: var(--lighter-blue);
+            border-radius: 999px;
+            padding: 3px 9px;
+            margin-bottom: 8px;
+        }
+        .evo-step.is-today .evo-era { background-color: var(--accent-green); color: #fff; }
+        .evo-shot {
+            aspect-ratio: 9 / 17;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid #dde3ed;
+            box-shadow: var(--shadow-md);
+            background-color: #111;
+        }
+        .evo-step.is-today .evo-shot { outline: 3px solid var(--accent-green); outline-offset: 2px; }
+        .evo-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+        .evo-step h4 { margin: 10px 0 4px; font-size: 0.9rem; color: var(--dark-blue); }
+        .evo-step p { margin: 0; font-size: 0.8rem; line-height: 1.45; color: var(--grey-text); }
+        .evo-hint { display: none; font-size: 0.78rem; color: var(--grey-text); margin: 0 0 18px; }
+        .img-today {
+            margin: 22px 0;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid #dde3ed;
+            box-shadow: var(--shadow-md);
+        }
+        .img-today img { display: block; width: 100%; height: auto; }
+        .img-today .cap {
+            padding: 8px 13px;
+            font-size: 0.75rem;
+            color: var(--grey-text);
+            background-color: var(--lighter-blue);
+            border-top: 1px solid #dde3ed;
+            font-style: italic;
+            line-height: 1.4;
+        }
+        @media (max-width: 900px) {
+            .evo-strip { grid-auto-columns: 62%; }
+            .evo-hint { display: block; }
+        }
+        #evolution { scroll-margin-top: 140px; }
+
         /* Side-by-side phone pair — equal columns, constrained height */
         .img-pair {
             display: -webkit-flex;
@@ -1135,7 +1204,7 @@
                     <div class="cap">The verdict card &mdash; item name, rarity, a binary recommendation (KEEP), a tier grade (S), and a plain-language insight. This is the moment that replaces 15 minutes of manual research.</div>
                 </div>
 
-                <p>Early analytics showed two kinds of player arriving with two different questions, so the product splits into two clearly named paths from the very first screen:</p>
+                <p>Early analytics showed two kinds of player arriving with two different questions, so V1 split the product into two clearly named paths from the very first screen. (Today a single upload handles both; see <a href="#evolution">how the interface evolved</a>.)</p>
 
                 <div class="path-grid">
                     <div class="path-card analyze">
@@ -1218,28 +1287,78 @@
                             <p>Running a live product meant adding a daily health check on the site and its APIs, plus first-party scan records. That second piece mattered: Google Analytics sees only <strong>25&ndash;56% of real players</strong> because of ad blockers and declined consent, so the scan records are the source of truth.</p>
                         </div>
                     </li>
+                    <li>
+                        <span class="phase-dot">5</span>
+                        <div class="phase-content">
+                            <h3>Stat Verdict Today &mdash; One Upload, More Reasons to Return</h3>
+                            <p>Horadric AI became Stat Verdict. The separate Analyze and Compare buttons merged into one upload that detects a comparison on its own, and the product grew a Loadout, scan History, live event timers, and a weekly grading quiz.</p>
+                        </div>
+                    </li>
                 </ul>
 
-                <!-- image%2036.jpg: V1 scanner with Analyze / Compare / Try Demo entry points. -->
-                <div class="img-pair">
-                    <div class="img-col">
-                        <img src="image%2033.jpg" alt="First-run onboarding tooltip overlaying the scanner with Analyze Item, Compare Item, and Try Demo buttons" loading="lazy">
-                        <div class="cap">First-run onboarding introduces the tool before the first scan, with Try Demo as a zero-commitment option.</div>
-                    </div>
-                    <div class="img-col">
-                        <img src="image%2036.jpg" alt="V1 scanner showing an uploaded Harlequin Crest screenshot with Analyze Item, Compare Item, and Try Demo buttons and Recent Scans history" loading="lazy">
-                        <div class="cap">The V1 scanner: screenshot loaded, class selected, three clear entry points, and scan history for returning players.</div>
-                    </div>
-                </div>
+                <h3 id="evolution">How the Interface Evolved</h3>
+                <p>Every screen below shipped to real players. Read left to right, it&rsquo;s the same product getting simpler at the front door and deeper behind it.</p>
 
+                <ol class="evo-strip" aria-label="Stat Verdict interface timeline, from the first Horadric AI beta to today">
+                    <li class="evo-step">
+                        <span class="evo-era">V0 &middot; Beta</span>
+                        <div class="evo-shot"><img src="landing%20page.jpg" alt="The original Horadric.AI splash screen: the multi-modal loot companion for Diablo 4, with a yellow Scan Loot button and a My Stash link" loading="lazy"></div>
+                        <h4>Horadric AI&rsquo;s front door</h4>
+                        <p>A splash screen, one call to action, and a &ldquo;stash&rdquo; nobody asked for.</p>
+                    </li>
+                    <li class="evo-step">
+                        <span class="evo-era">V0 &middot; Beta</span>
+                        <div class="evo-shot"><img src="running%20the%20demo.png" alt="Horadric AI v1.1 scanner asking players to paste their own Gemini API key, pick a class, and upload a screenshot before Identify Item" loading="lazy"></div>
+                        <h4>The API key gate</h4>
+                        <p>Players had to paste their own Gemini key before a first scan. This is the friction the 48-hour pivot removed.</p>
+                    </li>
+                    <li class="evo-step">
+                        <span class="evo-era">V1 &middot; Pivot</span>
+                        <div class="evo-shot"><img src="image%2035.jpg" alt="Horadric AI V1 scanner with an item screenshot loaded and three buttons: Analyze Item, Compare Item, and Try Demo" loading="lazy"></div>
+                        <h4>Two named paths</h4>
+                        <p>No key. Upload first, then Analyze or Compare, with Try Demo for anyone not ready to commit.</p>
+                    </li>
+                    <li class="evo-step">
+                        <span class="evo-era">V1 &middot; Pivot</span>
+                        <div class="evo-shot"><img src="image%2033.jpg" alt="An eight-step Welcome to Horadric AI onboarding tour overlaying the V1 scanner" loading="lazy"></div>
+                        <h4>An eight-step tour</h4>
+                        <p>First-run onboarding explained the tool before the first scan.</p>
+                    </li>
+                    <li class="evo-step">
+                        <span class="evo-era">Rebrand</span>
+                        <div class="evo-shot"><img src="image%2031.jpg" alt="The Stat Verdict landing page: Master Your ARPG Loot, an early access signup, and community metrics" loading="lazy"></div>
+                        <h4>From one tool to a brand</h4>
+                        <p>Horadric AI became the Diablo IV scanner inside Stat Verdict, a name that could grow past one game.</p>
+                    </li>
+                    <li class="evo-step is-today">
+                        <span class="evo-era">Today</span>
+                        <div class="evo-shot"><img src="sv-today-scanner.jpg" alt="Today's Stat Verdict scanner on a phone: a New here? banner, a single Upload Image card with an example tooltip, and a bottom tab bar for Scanner, Loadout, History, and More" loading="lazy"></div>
+                        <h4>One upload does both</h4>
+                        <p>Analyze and Compare merged back into a single upload; two tooltips in one screenshot are compared automatically.</p>
+                    </li>
+                </ol>
+                <p class="evo-hint" aria-hidden="true">Swipe to see the full timeline &rarr;</p>
+
+                <h3>Where It Is Today</h3>
+                <div class="img-today">
+                    <img src="sv-today-desktop.jpg" alt="Stat Verdict on desktop today: top navigation for Scanner, Loadout, History, Weekly, and More; a New here? banner; Live Events with a Helltide timer; and an Upload Image card with Best, Works, and Avoid capture examples" loading="lazy">
+                    <div class="cap">The production scanner on desktop. Capture guidance (Best / Works / Avoid) sits right in the upload card, and live Helltide timers give players a reason to keep the tab open.</div>
+                </div>
+                <p>The two-path split proved there were two intents. Once that was clear, asking players to <em>choose</em> a path up front became its own small tax, so the current version reads intent from the screenshot instead. The rest of the changes answer what the data kept saying:</p>
+                <ul class="case-list">
+                    <li><strong>A one-line welcome instead of an eight-step tour</strong> &mdash; &ldquo;Scan your first item&rdquo; is the whole onboarding, because the drop-off happens before the first scan.</li>
+                    <li><strong>Capture guidance in the upload card</strong> &mdash; examples of a good screenshot, since about 1 in 7 scans came back with a cropped or low-confidence warning.</li>
+                    <li><strong>Reasons to come back</strong> &mdash; a Loadout that scores build synergy, scan History, and a weekly &ldquo;Grade the Item&rdquo; quiz, because few players return after their first week.</li>
+                    <li><strong>App-style navigation</strong> &mdash; a bottom tab bar on phones keeps every tool one thumb-tap away.</li>
+                </ul>
                 <div class="img-pair">
                     <div class="img-col">
-                        <img src="image%2031.jpg" alt="Stat Verdict landing page with Master Your ARPG Loot hero, early access signup, and community metrics" loading="lazy">
-                        <div class="cap">A dedicated landing page communicates value before asking players to do anything.</div>
+                        <img src="sv-today-loadout.jpg" alt="Stat Verdict Loadout page: pick a class to unlock synergy scoring, then add kept items from the scanner" loading="lazy">
+                        <div class="cap">Loadout: a kept item can be equipped here and scored for build synergy.</div>
                     </div>
                     <div class="img-col">
-                        <img src="image%2032.jpg" alt="Stat Verdict Available Games section showing Diablo IV as Live and Path of Exile coming soon" loading="lazy">
-                        <div class="cap">Game selection frames Stat Verdict as an ARPG platform rather than a single-game tool.</div>
+                        <img src="sv-today-weekly.jpg" alt="Stat Verdict weekly Grade the Item quiz showing a rare pair of boots for players to guess the scanner&rsquo;s grade" loading="lazy">
+                        <div class="cap">Grade the Item: one item every Monday, built to bring players back between loot sessions.</div>
                     </div>
                 </div>
             </div>
