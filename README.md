@@ -218,3 +218,13 @@ Your portfolio will now automatically greet visitors in their native language, m
 **Created:** January 2026
 **Languages:** English, Spanish, French, Japanese, Portuguese
 **Status:** Ready for deployment ✅
+
+## Live Stat Verdict stats
+
+`live-stats.js` fills in the Stat Verdict figures on `index.html` and
+`statverdict-case-study.html` (any element with `data-live`, `data-live-flex`,
+`data-live-chart`, or `data-live-status`). It calls the `portfolio_stats`
+function in Stat Verdict's Supabase project, which returns aggregate totals
+only (no player IDs or item data) for the last 30 full days, the 30 days
+before that, the last 8 weeks, and lifetime counters. The numbers written in
+the HTML are the fallback if the request fails.

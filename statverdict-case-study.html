@@ -910,7 +910,7 @@
         .period-note { font-size: 0.85rem; color: var(--grey-text); margin-top: -6px; }
         .results-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 16px;
             margin-top: 24px;
         }
@@ -999,6 +999,43 @@
         .mini-bars .mb.partial span { opacity: 0.45; }
         .data-item.pos .mini-bars em { color: var(--accent-green); }
         .data-item.neg .mini-bars em { color: var(--accent-red); }
+
+        /* ── Live data ── */
+        .live-badge {
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: var(--grey-text);
+            background: #eef1f5;
+            border-radius: var(--radius-pill);
+            padding: 3px 10px;
+        }
+        .live-badge.is-live { color: #1e7e46; background: #e6f6ed; }
+        .live-badge.is-live::before {
+            content: '';
+            display: inline-block;
+            width: 7px; height: 7px;
+            margin-right: 6px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            vertical-align: 1px;
+            animation: live-pulse 2s ease-in-out infinite;
+        }
+        @keyframes live-pulse { 50% { opacity: 0.35; } }
+        @media (prefers-reduced-motion: reduce) { .live-badge.is-live::before { animation: none; } }
+        .rp-snapshot { margin-top: 10px; font-size: 0.82rem; color: var(--grey-text); }
+        .weekly-panel { margin-top: 16px; }
+        .live-bars span { background: var(--primary); }
+        .live-bars em { color: var(--dark-blue); }
+        .live-bars .mb.partial span { opacity: 0.45; }
+        @media (min-width: 769px) {
+            .case-block .outcome-stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+            .case-block .outcome-card { min-width: 0; }
+        }
     </style>
 </head>
 
@@ -1022,7 +1059,7 @@
             <p class="subtitle">An AI loot analyzer for Diablo 4 players &mdash; from a 3-second bounce problem, to a reliable live product, to what real usage data is teaching us now.</p>
             <div class="meta-strip">
                 <span class="meta-pill"><i class="fas fa-user"></i> Lead Product Designer &amp; Developer</span>
-                <span class="meta-pill"><i class="fas fa-calendar-alt"></i> Jan 2025 &ndash; Present</span>
+                <span class="meta-pill"><i class="fas fa-calendar-alt"></i> Jan 2026 &ndash; Present</span>
                 <span class="meta-pill"><i class="fas fa-code"></i> Vanilla JS &middot; Gemini API &middot; Vercel</span>
                 <span class="meta-pill"><i class="fas fa-gamepad"></i> Diablo 4 / ARPG</span>
             </div>
@@ -1038,16 +1075,16 @@
                     <span class="label">Engaged Session (V0)</span>
                 </div>
                 <div class="stat-block">
-                    <span class="number">375</span>
+                    <span class="number" data-live="scans">375</span>
                     <span class="label">Scans, Last 30 Days</span>
                 </div>
                 <div class="stat-block">
-                    <span class="number">97%</span>
+                    <span class="number" data-live="completion">97%</span>
                     <span class="label">Scans Completed</span>
                 </div>
                 <div class="stat-block">
-                    <span class="number">0</span>
-                    <span class="label">Outages, Last 30 Days</span>
+                    <span class="number" data-live="lifetime-scans">5,329</span>
+                    <span class="label">Lifetime Scans</span>
                 </div>
             </div>
         </div>
@@ -1229,44 +1266,60 @@
                     <div class="outcome-card"><span class="oc-num">1.4s</span><span class="oc-lbl">Avg Mobile Analysis</span></div>
                 </div>
 
-                <h3>Today: The Last 30 Days</h3>
-                <p class="period-note">Nov 10 &ndash; Dec 9, 2026 &middot; from Stat Verdict&rsquo;s own scan records unless noted</p>
+                <h3>Today: The Last 30 Days <span class="live-badge" data-live-status>Snapshot &middot; Dec 9, 2026</span></h3>
+                <p class="period-note"><span data-live="window">Nov 10 &ndash; Dec 9, 2026</span> &middot; pulled live from Stat Verdict&rsquo;s own scan records</p>
 
                 <div class="outcome-stats">
-                    <div class="outcome-card"><span class="oc-num">375</span><span class="oc-lbl">Scans</span></div>
-                    <div class="outcome-card"><span class="oc-num">36</span><span class="oc-lbl">Players (32 New)</span></div>
-                    <div class="outcome-card"><span class="oc-num">61%</span><span class="oc-lbl">Scans with a Logged Decision</span></div>
-                    <div class="outcome-card"><span class="oc-num">69%</span><span class="oc-lbl">Scans with a Build Picked</span></div>
+                    <div class="outcome-card"><span class="oc-num" data-live="scans">375</span><span class="oc-lbl">Scans</span></div>
+                    <div class="outcome-card"><span class="oc-num" data-live="players">36</span><span class="oc-lbl">Players (<span data-live="new-players">32</span> New)</span></div>
+                    <div class="outcome-card"><span class="oc-num" data-live="decision-pct">61%</span><span class="oc-lbl">Scans with a Logged Decision</span></div>
+                    <div class="outcome-card"><span class="oc-num" data-live="build-pct">69%</span><span class="oc-lbl">Scans with a Build Picked</span></div>
                 </div>
 
                 <div class="results-grid">
                     <div class="result-panel">
                         <div class="rp-title">What players scanned &mdash; grades</div>
-                        <div class="grade-bar" role="img" aria-label="Grade distribution: S 129, A 131, B 44, C 47, D 24">
-                            <span class="g-s" style="flex:129">S</span>
-                            <span class="g-a" style="flex:131">A</span>
-                            <span class="g-b" style="flex:44">B</span>
-                            <span class="g-c" style="flex:47">C</span>
-                            <span class="g-d" style="flex:24">D</span>
+                        <div class="grade-bar" role="img" aria-label="Grade distribution">
+                            <span class="g-s" style="flex:129" data-live-flex="grade-S">S</span>
+                            <span class="g-a" style="flex:131" data-live-flex="grade-A">A</span>
+                            <span class="g-b" style="flex:44" data-live-flex="grade-B">B</span>
+                            <span class="g-c" style="flex:47" data-live-flex="grade-C">C</span>
+                            <span class="g-d" style="flex:24" data-live-flex="grade-D">D</span>
                         </div>
-                        <p class="rp-note">S 129 &middot; A 131 &middot; B 44 &middot; C 47 &middot; D 24. <strong>69% graded S or A</strong> &mdash; players bring the items they&rsquo;re already excited about.</p>
+                        <p class="rp-note">S <span data-live="grade-S">129</span> &middot; A <span data-live="grade-A">131</span> &middot; B <span data-live="grade-B">44</span> &middot; C <span data-live="grade-C">47</span> &middot; D <span data-live="grade-D">24</span>. <strong><span data-live="top-grades-pct">69%</span> graded S or A</strong> &mdash; players bring the items they&rsquo;re already excited about.</p>
                     </div>
                     <div class="result-panel">
                         <div class="rp-title">Verdicts and what players did next</div>
-                        <div class="grade-bar" role="img" aria-label="Verdicts: 72 percent keep, 28 percent salvage">
-                            <span class="g-keep" style="flex:72">Keep 72%</span>
-                            <span class="g-salv" style="flex:28">Salvage 28%</span>
+                        <div class="grade-bar" role="img" aria-label="Keep versus salvage verdicts">
+                            <span class="g-keep" style="flex:72" data-live-flex="keep">Keep&nbsp;<span data-live="keep-pct">72%</span></span>
+                            <span class="g-salv" style="flex:28" data-live-flex="salvage" title="Salvage"><span data-live="salvage-pct">28%</span></span>
                         </div>
-                        <p class="rp-note">Of scans with a logged next step: <strong>186 kept, 43 salvaged, 1 crafted</strong>. Half of all scans compared two items; half graded one.</p>
+                        <p class="rp-note">Keep vs. salvage verdicts. Of scans with a logged next step: <strong><span data-live="kept">186</span> kept, <span data-live="salvaged">43</span> salvaged, <span data-live="crafted">1</span> crafted</strong>. <span data-live="compare-pct">51%</span> of scans compared two items; <span data-live="single-pct">49%</span> graded one.</p>
                     </div>
                     <div class="result-panel">
                         <div class="rp-title">Who&rsquo;s scanning</div>
-                        <p class="rp-note">Top classes: <strong>Paladin 113</strong>, Barbarian 101, Sorcerer 65, Rogue 39. Usage is concentrated &mdash; <strong>8 players made 80% of all scans</strong>, and the busiest made 66.</p>
+                        <p class="rp-note">Top classes: <strong data-live="top-classes">Paladin 113, Barbarian 101, Sorcerer 65, Rogue 39</strong>. Usage is concentrated &mdash; <strong>8 players made <span data-live="top8-share">80%</span> of all scans</strong>, and the busiest made <span data-live="max-player">66</span>.</p>
                     </div>
                     <div class="result-panel">
                         <div class="rp-title">Reliability</div>
-                        <p class="rp-note"><strong>No outages</strong> &mdash; the daily check of the site and its APIs never failed &mdash; and no server errors in the last 7 days on Vercel. About <strong>10 of 375 scans failed</strong> (unclear images, network drops, non-game images). The most common issue: <strong>14% of scans</strong> worked but warned about a cropped screenshot.</p>
+                        <p class="rp-note"><strong><span data-live="failed">10</span> of <span data-live="attempts">385</span> scan attempts failed</strong> (unclear images, network drops, non-game images). The most common issue: <strong><span data-live="warned-pct">14%</span> of scans</strong> worked but warned about a cropped or unclear screenshot.</p>
+                        <p class="rp-note rp-snapshot">Snapshot, Nov 10 &ndash; Dec 9, 2026: no outages &mdash; the daily check of the site and its APIs never failed &mdash; and no server errors in Vercel&rsquo;s last 7 days.</p>
                     </div>
+                </div>
+
+                <div class="result-panel weekly-panel">
+                    <div class="rp-title">Players per week &mdash; last 8 weeks</div>
+                    <div class="mini-bars live-bars" data-live-chart="weekly-players" role="img" aria-label="Players per week: Oct 19 30, Oct 26 24, Nov 2 15, Nov 9 15, Nov 16 9, Nov 23 6, Nov 30 8, Dec 7 10">
+                        <div class="mb"><span style="height:100%"></span><em>30</em><small>Oct 19</small></div>
+                        <div class="mb"><span style="height:80%"></span><em>24</em><small>Oct 26</small></div>
+                        <div class="mb"><span style="height:50%"></span><em>15</em><small>Nov 2</small></div>
+                        <div class="mb"><span style="height:50%"></span><em>15</em><small>Nov 9</small></div>
+                        <div class="mb"><span style="height:30%"></span><em>9</em><small>Nov 16</small></div>
+                        <div class="mb"><span style="height:20%"></span><em>6</em><small>Nov 23</small></div>
+                        <div class="mb"><span style="height:27%"></span><em>8</em><small>Nov 30</small></div>
+                        <div class="mb partial"><span style="height:33%"></span><em>10</em><small>Dec 7*</small></div>
+                    </div>
+                    <p class="rp-note">Weeks start Monday. *Current week, still in progress.</p>
                 </div>
             </div>
 
@@ -1276,7 +1329,8 @@
                     <span class="num">05</span>
                     <h2>What We&rsquo;re Learning While Building</h2>
                 </div>
-                <p>The honest read on the last 30 days: scans fell <strong>43%</strong> (661 to 375) and players fell <strong>59%</strong> (88 to 36) against the month before. The data says exactly where the drop is &mdash; and it isn&rsquo;t the product working less well.</p>
+                <p class="period-note">Written December 2026 from Nov 10 &ndash; Dec 9 data. The numbers in this section stay fixed so the reasoning holds; the <a href="#results">Results</a> above update live.</p>
+                <p>The honest read on those 30 days: scans fell <strong>43%</strong> (661 to 375) and players fell <strong>59%</strong> (88 to 36) against the month before. The data says exactly where the drop is &mdash; and it isn&rsquo;t the product working less well.</p>
 
                 <div class="data-callout">
                     <div class="dc-title"><i class="fas fa-chart-bar"></i> Visitors are rising while scans fall</div>
@@ -1369,6 +1423,7 @@
         </div>
     </footer>
 
+    <script src="live-stats.js" defer></script>
     <script>
         document.getElementById('yr').textContent = new Date().getFullYear();
 
