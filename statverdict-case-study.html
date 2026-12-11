@@ -897,10 +897,12 @@
 
             .path-card { -webkit-flex: 1 1 100%; flex: 1 1 100%; }
 
-            /* Stack phone pairs vertically */
-            .img-pair { -webkit-flex-direction: column; flex-direction: column; }
-            .img-pair .img-col { -webkit-flex: none; flex: none; }
-            .img-pair .img-col img { max-height: 380px; }
+            /* Phone pairs stay side by side, like two screens of the same app */
+            .img-pair { gap: 10px; margin: 20px 0; -webkit-align-items: stretch; align-items: stretch; }
+            .img-pair .img-col { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+            .img-pair .img-col .cap { -webkit-flex-grow: 1; flex-grow: 1; }
+            .img-pair .img-col img { max-height: none; }
+            .img-pair .img-col .cap { padding: 7px 9px; font-size: 0.7rem; }
 
             .img-phone { max-width: 260px; }
 

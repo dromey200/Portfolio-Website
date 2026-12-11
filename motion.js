@@ -245,6 +245,35 @@
         }
     });
 
+    /* ── Freelance services: dots for the phone carousel ───────── */
+    var svc = $('.services-grid'), svcDots = $('.services-dots');
+    if (svc && svcDots) {
+        var cards = $$('.service-card', svc);
+        svcDots.innerHTML = cards.map(function (c, i) {
+            return '<button type="button" aria-label="Show service ' + (i + 1) + ' of ' + cards.length + ': ' +
+                $('h3', c).textContent.replace(/"/g, '&quot;') + '"></button>';
+        }).join('');
+        var btns = $$('button', svcDots);
+        btns.forEach(function (b, i) {
+            b.addEventListener('click', function () {
+                svc.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+            });
+        });
+        function svcActive() {
+            var step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
+            var best = clamp(Math.round(svc.scrollLeft / step), 0, cards.length - 1);
+            if (svc.scrollLeft + svc.clientWidth >= svc.scrollWidth - 4) best = cards.length - 1;
+            if (svc.scrollLeft <= 4) best = 0;
+            btns.forEach(function (b, i) {
+                b.classList.toggle('is-active', i === best);
+                if (i === best) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+            });
+        }
+        svc.addEventListener('scroll', function () { window.requestAnimationFrame(svcActive); }, { passive: true });
+        window.addEventListener('resize', svcActive);
+        svcActive();
+    }
+
     /* ── Career timeline that fills as you scroll ──────────────── */
     var career = $('[data-career]');
     if (career) {

@@ -1539,3 +1539,72 @@ footer p {
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
     .career-timeline li::before { transition: none; }
 }
+
+/* Freelance services: swipeable cards on phones, grid on larger screens */
+.services-dots { display: none; }
+@media (max-width: 768px) {
+    .services-grid {
+        display: -webkit-flex;
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 var(--spacing-md);
+        margin: 0 calc(-1 * var(--spacing-md)) 8px;
+        padding: 6px var(--spacing-md) 18px;
+        scrollbar-width: none;
+    }
+    .services-grid::-webkit-scrollbar { display: none; }
+    .services-grid:focus-visible { outline: 3px solid var(--primary-color); outline-offset: -3px; border-radius: 12px; }
+    .service-card {
+        -webkit-flex: 0 0 82%;
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+        padding: 24px 20px;
+    }
+    .service-card:hover { transform: none; }
+    .services-intro { margin-bottom: 1.4em; font-size: 1.05rem; }
+    .services-dots {
+        display: -webkit-flex;
+        display: flex;
+        -webkit-justify-content: center;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+    .services-dots button {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-align-items: center;
+        align-items: center;
+        -webkit-justify-content: center;
+        justify-content: center;
+    }
+    .services-dots button::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #cfd8e8;
+        transition: background-color 0.25s, width 0.25s;
+    }
+    .services-dots button.is-active::before {
+        width: 22px;
+        border-radius: 4px;
+        background: var(--primary-color);
+    }
+}
+@media (max-width: 480px) {
+    .services-grid {
+        scroll-padding: 0 15px;
+        margin: 0 -15px 8px;
+        padding: 6px 15px 18px;
+    }
+}
