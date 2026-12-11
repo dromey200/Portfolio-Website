@@ -245,34 +245,40 @@
         }
     });
 
-    /* ── Freelance services: dots for the phone carousel ───────── */
-    var svc = $('.services-grid'), svcDots = $('.services-dots');
-    if (svc && svcDots) {
-        var cards = $$('.service-card', svc);
-        svcDots.innerHTML = cards.map(function (c, i) {
-            return '<button type="button" aria-label="Show service ' + (i + 1) + ' of ' + cards.length + ': ' +
-                $('h3', c).textContent.replace(/"/g, '&quot;') + '"></button>';
+    /* ── Swipe carousels on phones (services, screenshot pairs): dots ── */
+    function swipeDots(track, items, dotsEl, label) {
+        if (!track || !dotsEl || items.length < 2) return;
+        dotsEl.innerHTML = items.map(function (c, i) {
+            return '<button type="button" aria-label="' + ('Show ' + (i + 1) + ' of ' + items.length + ': ' + label(c)).replace(/"/g, '&quot;') + '"></button>';
         }).join('');
-        var btns = $$('button', svcDots);
+        var btns = $$('button', dotsEl);
         btns.forEach(function (b, i) {
             b.addEventListener('click', function () {
-                svc.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+                track.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
             });
         });
-        function svcActive() {
-            var step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
-            var best = clamp(Math.round(svc.scrollLeft / step), 0, cards.length - 1);
-            if (svc.scrollLeft + svc.clientWidth >= svc.scrollWidth - 4) best = cards.length - 1;
-            if (svc.scrollLeft <= 4) best = 0;
+        function update() {
+            var step = items[1].offsetLeft - items[0].offsetLeft || 1;
+            var best = clamp(Math.round(track.scrollLeft / step), 0, items.length - 1);
+            if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = items.length - 1;
+            if (track.scrollLeft <= 4) best = 0;
             btns.forEach(function (b, i) {
                 b.classList.toggle('is-active', i === best);
                 if (i === best) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
             });
         }
-        svc.addEventListener('scroll', function () { window.requestAnimationFrame(svcActive); }, { passive: true });
-        window.addEventListener('resize', svcActive);
-        svcActive();
+        track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+        window.addEventListener('resize', update);
+        update();
     }
+    var svc = $('.services-grid');
+    if (svc) swipeDots(svc, $$('.service-card', svc), $('.services-dots'), function (c) { return $('h3', c).textContent; });
+    $$('.img-pair').forEach(function (pair) {
+        var dots = pair.nextElementSibling;
+        if (dots && dots.classList.contains('swipe-dots')) {
+            swipeDots(pair, $$('.img-col', pair), dots, function (c) { var cap = $('.cap', c); return cap ? cap.textContent.split(':')[0] : 'screenshot'; });
+        }
+    });
 
     /* ── Career timeline that fills as you scroll ──────────────── */
     var career = $('[data-career]');

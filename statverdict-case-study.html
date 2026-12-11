@@ -508,6 +508,8 @@
         }
         #evolution { scroll-margin-top: 140px; }
 
+        .swipe-dots { display: none; }
+
         /* Side-by-side phone pair — equal columns, constrained height */
         .img-pair {
             display: -webkit-flex;
@@ -897,12 +899,26 @@
 
             .path-card { -webkit-flex: 1 1 100%; flex: 1 1 100%; }
 
-            /* Phone pairs stay side by side, like two screens of the same app */
-            .img-pair { gap: 10px; margin: 20px 0; -webkit-align-items: stretch; align-items: stretch; }
-            .img-pair .img-col { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
-            .img-pair .img-col .cap { -webkit-flex-grow: 1; flex-grow: 1; }
+            /* Phone pairs become a swipe carousel: one large screenshot at a time, the next peeking in */
+            .img-pair {
+                gap: 14px; margin: 20px -24px 6px; padding: 4px 24px 14px;
+                overflow-x: auto; -webkit-overflow-scrolling: touch;
+                scroll-snap-type: x mandatory; scroll-padding: 0 24px;
+                scrollbar-width: none;
+                -webkit-align-items: stretch; align-items: stretch;
+            }
+            .img-pair::-webkit-scrollbar { display: none; }
+            .img-pair:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+            .img-pair .img-col {
+                -webkit-flex: 0 0 78%; flex: 0 0 78%; scroll-snap-align: start;
+                display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+            }
             .img-pair .img-col img { max-height: none; }
-            .img-pair .img-col .cap { padding: 7px 9px; font-size: 0.7rem; }
+            .img-pair .img-col .cap { -webkit-flex-grow: 1; flex-grow: 1; }
+            .swipe-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 20px; }
+            .swipe-dots button { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+            .swipe-dots button::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #cfd8e8; transition: background-color 0.25s, width 0.25s; }
+            .swipe-dots button.is-active::before { width: 22px; border-radius: 4px; background: var(--primary); }
 
             .img-phone { max-width: 260px; }
 
@@ -912,6 +928,7 @@
 
         @media screen and (max-width: 480px) {
             .container { padding: 0 15px; }
+            .img-pair { margin-left: -15px; margin-right: -15px; padding-left: 15px; padding-right: 15px; scroll-padding: 0 15px; }
             .case-hero { padding: 38px 0 34px; }
             .case-hero h1 { font-size: 1.6rem; }
             .stat-block .number { font-size: 1.45rem; }
@@ -1508,7 +1525,7 @@
                     <li><strong>Features that follow the scan</strong> &mdash; kept items can be equipped in a Loadout that scores build synergy, alongside scan History and a weekly &ldquo;Grade the Item&rdquo; quiz that gives players a reason to come back.</li>
                     <li><strong>App-style navigation</strong> &mdash; a bottom tab bar on phones keeps every tool one thumb-tap away.</li>
                 </ul>
-                <div class="img-pair">
+                <div class="img-pair" role="region" aria-label="Today&rsquo;s Loadout and Grade the Item screens" tabindex="0">
                     <div class="img-col">
                         <img src="sv-today-loadout.jpg" alt="Stat Verdict Loadout page: pick a class to unlock synergy scoring, then add kept items from the scanner" loading="lazy">
                         <div class="cap">Loadout: a kept item can be equipped here and scored for build synergy.</div>
@@ -1518,6 +1535,7 @@
                         <div class="cap">Grade the Item: one item every Monday, built to bring players back between loot sessions.</div>
                     </div>
                 </div>
+                <div class="swipe-dots"></div>
             </div>
 
             <!-- ── 04 RESULTS ── -->
