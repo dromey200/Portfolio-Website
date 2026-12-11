@@ -1,16 +1,7 @@
 // PORTFOLIO PROJECT: Daniel Romeyn's Portfolio
 // This file is part of the daniel-portfolio project, not the Horadric AI app
 
-// Initialize i18n and then the portfolio
-document.addEventListener('DOMContentLoaded', async () => {
-    // Initialize translations first
-    if (window.i18n) {
-        await window.i18n.init();
-    }
-    
-    // Then initialize portfolio functionality
-    initializePortfolio();
-});
+document.addEventListener('DOMContentLoaded', initializePortfolio);
 
 function initializePortfolio() {
     const portfolioGrid = document.querySelector('.portfolio-grid');
@@ -66,7 +57,7 @@ function initializePortfolio() {
             }
         };
         
-        // Extended descriptions for modals (English - will be used if i18n not available)
+        // Extended descriptions for modals
         const extendedDescriptions = {
             'horadric-companion': 'Designed a multi-modal AI agent to solve "analysis paralysis" in complex ARPGs like Diablo. Players often hoard hundreds of items because the math required to know if a new item is a true upgrade is overwhelming, leading to stalled progression and churn.<br><br><strong>The Solution:</strong> Instead of tedious manual entry into calculators, Stat Verdict uses Computer Vision (CV) to instantly "read" item stats from screenshots uploaded by the user. The AI then acts as a personalized "Loot Coach," comparing the drop against meta-data to offer mathematically backed build pivots.<br><br><strong>Validated Outcomes:</strong><br>• <strong>Time-to-Verdict:</strong> End-to-end analysis in 1.4 seconds average on mobile — fast enough to compete with in-game momentum.<br>• <strong>User Acquisition:</strong> 55+ active users within 48 hours of V1 launch, zero paid marketing.<br>• <strong>Engagement:</strong> 12m 47s average engaged session among users who cleared the friction barrier.<br><br><br>👇 <strong>Explore the Design:</strong><br><div style="display: flex; gap: 15px; margin-top: 10px; flex-wrap: wrap;"><a href="statverdict-case-study.html" style="color: #6a89cc; font-weight: bold; text-decoration: none;">📄 Read the Case Study</a><a href="https://www.statverdict.com" target="_blank" rel="noopener noreferrer" style="color: #6a89cc; font-weight: bold; text-decoration: none;">🚀 Try Stat Verdict Live</a></div>',
             'fairway-concierge': 'Designed a multi-modal AI agent for a local golf course to automate tee-time bookings and real-time course status updates. The solution aimed to reduce pro-shop call volume by 40% while improving golfer satisfaction.<br><br>Key features included smart booking via natural language, real-time course reliability updates (frost delays, cart rules), and an "At the Turn" food ordering flow.<br><br>Disclaimer: This is a proactive design concept developed to explore AI-driven automation for local service businesses.<br><br>👇 <strong>Explore the Design:</strong><br><div style="display: flex; gap: 15px; margin-top: 10px;"><a href="Fairway-logic-flow.pdf" target="_blank" style="color: #6a89cc; font-weight: bold; text-decoration: none;">📄 View Logic Map (PDF)</a><a href="https://cafe-fir-34608612.figma.site/" target="_blank" style="color: #6a89cc; font-weight: bold; text-decoration: none;">🎨 Try Interactive Prototype</a></div>',
@@ -76,63 +67,37 @@ function initializePortfolio() {
             'xfinity-on-campus': 'Designed a comprehensive digital solution for students, faculty, and IT to troubleshoot services and find account answers, guiding users to self-service or an agent chat. This platform streamlined support processes for university environments, offering quick access to solutions and reducing the burden on IT staff.'
         };
         
-        // Map project IDs to translation keys
-        const projectKeyMap = {
-            'horadric-companion': 'horadric',
-            'fairway-concierge': 'fairway',
-            'device-lights': 'deviceLights',
-            'weather-alerts': 'weatherAlerts',
-            'network-impairment': 'networkImpairment',
-            'xfinity-on-campus': 'xfinityCampus'
+        const projectMeta = {
+            'horadric-companion': {
+                title: 'Concept: Horadric – AI Build Companion',
+                role: 'Lead Product Designer & AI Strategist'
+            },
+            'fairway-concierge': {
+                title: 'Concept: Fairway – The AI Golf Concierge',
+                role: 'Lead Product Designer & Conversational Strategist'
+            },
+            'device-lights': {
+                title: 'Xfinity Device Lights',
+                role: 'Experience and Conversational Designer, Developer'
+            },
+            'weather-alerts': {
+                title: 'Xfinity Inclement Weather Alerts',
+                role: 'Lead Message Experience Designer & Internal Trial Lead'
+            },
+            'network-impairment': {
+                title: 'Single-Home Network Impairment Experience',
+                role: 'UX Designer - Creation, Testing & Scaling'
+            },
+            'xfinity-on-campus': {
+                title: 'Xfinity On Campus',
+                role: 'UX Designer, Conversational Designer'
+            }
         };
         
-        const projectKey = projectKeyMap[projectId];
-        
-        // Try to get translated content, fallback to English if i18n not available
-        let title, role, description;
-        
-        if (window.i18n && window.i18n.translations) {
-            title = window.i18n.t(`portfolio.projects.${projectKey}.title`);
-            role = window.i18n.t(`portfolio.projects.${projectKey}.role`);
-            description = extendedDescriptions[projectId]; // Use extended for modals
-        } else {
-            // Fallback to hardcoded English
-            const fallback = {
-                'horadric-companion': {
-                    title: 'Concept: Horadric – AI Build Companion',
-                    role: 'Lead Product Designer & AI Strategist'
-                },
-                'fairway-concierge': {
-                    title: 'Concept: Fairway – The AI Golf Concierge',
-                    role: 'Lead Product Designer & Conversational Strategist'
-                },
-                'device-lights': {
-                    title: 'Xfinity Device Lights',
-                    role: 'Experience and Conversational Designer, Developer'
-                },
-                'weather-alerts': {
-                    title: 'Xfinity Inclement Weather Alerts',
-                    role: 'Lead Message Experience Designer & Internal Trial Lead'
-                },
-                'network-impairment': {
-                    title: 'Single-Home Network Impairment Experience',
-                    role: 'UX Designer - Creation, Testing & Scaling'
-                },
-                'xfinity-on-campus': {
-                    title: 'Xfinity On Campus',
-                    role: 'UX Designer, Conversational Designer'
-                }
-            };
-            
-            title = fallback[projectId].title;
-            role = fallback[projectId].role;
-            description = extendedDescriptions[projectId];
-        }
-        
         return {
-            title: title,
-            role: role,
-            description: description,
+            title: projectMeta[projectId].title,
+            role: projectMeta[projectId].role,
+            description: extendedDescriptions[projectId],
             image: baseData[projectId].image,
             tags: baseData[projectId].tags
         };
