@@ -2,6 +2,7 @@
 :root {
     /* Colors */
     --primary-color: #6a89cc; /* A sophisticated blue */
+    --primary-ink: #4b6cb0; /* AA-contrast blue for text and white-on-blue */
     --secondary-color: #4a6fa5; /* Darker blue for accents/hover */
     --dark-blue: #34495e; /* Header, contact background */
     --charcoal: #212529; /* Dark headings, footer background */
@@ -80,6 +81,7 @@ h3 {
     color: var(--charcoal);
     margin-bottom: 0.8em;
     letter-spacing: -0.02em;
+    line-height: 1.25;
 }
 
 h1 {
@@ -692,11 +694,11 @@ header .desktop-nav ul li a:hover::after {
 }
 
 .carousel-btn.prev-btn {
-    left: 15px;
+    left: 0;
 }
 
 .carousel-btn.next-btn {
-    right: 15px;
+    right: 0;
 }
 
 /* Carousel Dots */
@@ -715,6 +717,9 @@ header .desktop-nav ul li a:hover::after {
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease;
     border: 2px solid transparent;
+    padding: 0;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 .carousel-dots .dot.active {
@@ -836,7 +841,7 @@ header .desktop-nav ul li a:hover::after {
     align-items: center;
     justify-content: center;
     margin: 2em 0;
-    opacity: 0.5;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .contact-divider::before,
@@ -844,7 +849,7 @@ header .desktop-nav ul li a:hover::after {
     content: '';
     display: block;
     height: 1px;
-    background: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.2);
     width: 100px;
     margin: 0 15px;
 }
@@ -864,7 +869,7 @@ header .desktop-nav ul li a:hover::after {
 }
 
 .contact-info p a {
-    color: #92b8d9; /* Lighter blue for links on dark background */
+    color: #b4cfe8; /* Light blue for links on dark background (WCAG AA) */
     transition: color 0.3s ease;
     word-break: break-all; /* Helps prevent long links from breaking layout */
 }
@@ -1003,16 +1008,20 @@ footer p {
 }
 
 /* ANIMATIONS FOR SCROLL-FADE-IN */
-.animate-on-scroll {
+/* Only hide sections when JavaScript is running, so content is never lost */
+.js .animate-on-scroll {
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    will-change: opacity, transform;
 }
 
-.animate-on-scroll.fade-in-up {
+.js .animate-on-scroll.fade-in-up {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js .animate-on-scroll { opacity: 1; transform: none; transition: none; }
 }
 
 
@@ -1433,8 +1442,9 @@ footer p {
 }
 
 @media (max-width: 480px) {
-    .hook-stats { gap: 18px; }
-    .hook-stat strong { font-size: 1.5rem; }
+    .hook-stats { gap: 12px; -webkit-flex-wrap: nowrap; flex-wrap: nowrap; -webkit-justify-content: space-between; justify-content: space-between; }
+    .hook-stat { min-width: 0; -webkit-flex: 1 1 0; flex: 1 1 0; text-align: center; }
+    .hook-stat strong { font-size: 1.4rem; }
     .hook-ctas { -webkit-flex-direction: column; flex-direction: column; align-items: center; }
     .btn-link { white-space: normal; text-align: center; }
 }
@@ -1608,3 +1618,99 @@ footer p {
         padding: 6px 15px 18px;
     }
 }
+
+/* Legibility floor for small labels */
+.project-card .project-origin span { font-size: 0.75rem; }
+
+/* Carousel dots: 12px visual, 24px tap target */
+.carousel-dots .dot {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    background: transparent;
+}
+.carousel-dots .dot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background-color: #ced4da;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.carousel-dots .dot.active,
+.carousel-dots .dot:hover:not(.active) { background: transparent; transform: none; }
+.carousel-dots .dot::before { transition: background-color 0.25s ease, width 0.25s ease, margin 0.25s ease; }
+.carousel-dots .dot.active::before { background-color: var(--primary-color); width: 22px; margin-left: -11px; border-radius: 6px; }
+.carousel-dots .dot:hover:not(.active)::before { background-color: #8ea8db; }
+.carousel-dots .dot:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 2px; border-radius: 50%; }
+.carousel-dots { gap: 2px; }
+
+/* Hero: title, focus line, then supporting copy */
+.hero h2 .hero-at { display: block; font-size: 0.55em; font-weight: 600; opacity: 0.85; margin-top: 6px; }
+@media (max-width: 768px) { .hero h2 .hero-at { font-size: max(0.6em, 1.05rem); } }
+.hero .hero-focus {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    opacity: 1;
+    color: #c9d6f0;
+}
+@media (max-width: 768px) {
+    .hero .hero-focus { font-size: 0.8rem; letter-spacing: 0.05em; }
+}
+
+/* Primary buttons: same look, AA contrast for white text */
+.btn { background: linear-gradient(45deg, #4b6cb0, #3d5d97); }
+
+/* Project card actions read as buttons, not a grey footer bar */
+.project-card .btn-small {
+    -webkit-align-self: flex-start;
+    align-self: flex-start;
+    margin: 0 var(--spacing-md) var(--spacing-md);
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #4b6cb0;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+}
+.project-card .btn-small:hover,
+.project-card .btn-small:focus-visible { background: #3d5d97; }
+
+/* My Work carousel: exactly 3 cards on desktop, 2 on tablets, no clipped card */
+@media (min-width: 1025px) {
+    .project-card { -webkit-flex: 0 0 calc((100% - 2 * var(--spacing-xl)) / 3); flex: 0 0 calc((100% - 2 * var(--spacing-xl)) / 3); }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+    .project-card { -webkit-flex: 0 0 calc((100% - var(--spacing-xl)) / 2); flex: 0 0 calc((100% - var(--spacing-xl)) / 2); }
+}
+/* Phones: swipe and dots instead of arrows that cover the cards */
+@media (max-width: 768px) {
+    .carousel-btn { display: none !important; }
+    .carousel-wrapper { padding: 0; }
+}
+
+/* Only the description absorbs spare card height, so role + copy stay snug */
+.project-card .role,
+.project-card .project-origin { -webkit-flex-grow: 0; flex-grow: 0; }
+.hook-stat strong { white-space: nowrap; }
+@media (max-width: 480px) { .hook-stat span { font-size: 0.75rem; letter-spacing: 0.3px; } }
+@media (max-width: 360px) { .hook-stat strong { font-size: 1.2rem; } .hook-stats { gap: 8px; } }
+
+/* AA contrast: text-sized blue uses the darker ink; fills/icons keep brand blue */
+a,
+.mobile-nav ul li a:hover,
+.project-card .project-origin span,
+.hook-sections a::before,
+.btn-link { color: var(--primary-ink); }
+.featured-hook-text .tag { background: var(--primary-ink); }
+.hook-sections a:hover { background: var(--primary-ink); }
+.career-timeline .ct-date { color: #3d5d97; }

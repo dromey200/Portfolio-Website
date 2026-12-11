@@ -139,7 +139,8 @@ function initializePortfolio() {
             const cardWidth = projectCards[0].offsetWidth;
             const gap = parseFloat(getComputedStyle(portfolioGrid).gap) || 0;
             if (cardWidth === 0) return 1;
-            let items = Math.floor(gridWidth / (cardWidth + gap));
+            // n cards fit when n*card + (n-1)*gap <= width
+            let items = Math.floor((gridWidth + gap) / (cardWidth + gap) + 0.01);
             return Math.max(1, items);
         };
 
@@ -163,10 +164,10 @@ function initializePortfolio() {
             }
 
             for (let i = 0; i < numDots; i++) {
-                const dot = document.createElement('div');
+                const dot = document.createElement('button');
+                dot.type = 'button';
                 dot.classList.add('dot');
-                dot.setAttribute('role', 'button');
-                dot.tabIndex = 0;
+                dot.setAttribute('aria-label', `Show projects, page ${i + 1} of ${numDots}`);
                 dot.addEventListener('click', () => {
                     const cardWidthWithGap = projectCards[0].offsetWidth + parseFloat(getComputedStyle(portfolioGrid).gap);
                     const scrollAmount = cardWidthWithGap * visibleItems * i;
@@ -186,8 +187,8 @@ function initializePortfolio() {
             const currentPage = Math.round(scrollPosition / (cardWidthWithGap * visibleItems) + 0.01);
 
             dots.forEach((dot, index) => {
-                if (index === currentPage) dot.classList.add('active');
-                else dot.classList.remove('active');
+                if (index === currentPage) { dot.classList.add('active'); dot.setAttribute('aria-current', 'true'); }
+                else { dot.classList.remove('active'); dot.removeAttribute('aria-current'); }
             });
         };
 
@@ -219,6 +220,7 @@ function initializePortfolio() {
     }
 
     // --- Project Modal Functionality ---
+    let lastTrigger = null;
     if (projectModal && closeProjectModalBtn && viewProjectButtons.length > 0) {
         viewProjectButtons.forEach(button => {
             button.addEventListener('click', (event) => {
@@ -238,9 +240,10 @@ function initializePortfolio() {
                         span.textContent = `#${tagText}`;
                         modalProjectTags.appendChild(span);
                     });
+                    lastTrigger = button;
                     projectModal.style.display = 'flex';
                     document.body.style.overflow = 'hidden';
-                    projectModal.focus();
+                    closeProjectModalBtn.focus();
                 } else {
                     console.error('Project data not found for ID:', projectId);
                 }
@@ -250,6 +253,7 @@ function initializePortfolio() {
         const closeModal = () => {
             projectModal.style.display = 'none';
             document.body.style.overflow = '';
+            if (lastTrigger) lastTrigger.focus();
         };
 
         closeProjectModalBtn.addEventListener('click', closeModal);
@@ -265,8 +269,11 @@ function initializePortfolio() {
     const sectionsToAnimate = document.querySelectorAll('.animate-on-scroll');
     const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) entry.target.classList.add('fade-in-up');
-            else entry.target.classList.remove('fade-in-up');
+            // Reveal once; sections never fade back out
+            if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in-up');
+                sectionObserver.unobserve(entry.target);
+            }
         });
     }, { threshold: 0.1 });
 

@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <script>
+        document.documentElement.classList.add('js');
         /* Retry an image once if a flaky network drops it */
         window.addEventListener('error', function (e) {
             var img = e.target;
@@ -41,7 +42,7 @@
     <header id="header">
         <div class="container">
             <h1>Daniel Romeyn <i class="fas fa-magic header-icon"></i></h1>
-            <nav class="desktop-nav">
+            <nav class="desktop-nav" aria-label="Main">
                 <ul>
                     <li><a href="#hero">Home</a></li>
                     <li><a href="#about">About</a></li>
@@ -51,17 +52,17 @@
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
-            <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
     </header>
 
     <div class="mobile-nav-overlay" id="mobileNavOverlay">
-        <button class="close-menu" aria-label="Close menu">
+        <button type="button" class="close-menu" aria-label="Close menu">
             <i class="fas fa-times"></i>
         </button>
-        <nav class="mobile-nav">
+        <nav class="mobile-nav" aria-label="Mobile">
             <ul>
                 <li><a href="#hero" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
@@ -73,9 +74,11 @@
         </nav>
     </div>
 
+    <main id="main">
     <section id="hero" class="hero animate-on-scroll">
         <div class="container">
-            <h2>Manager, User Experience | Reliability Experiences, Messaging Platforms &amp; AI-Enabled UX | Comcast</h2>
+            <h2>Manager, User Experience <span class="hero-at">at Comcast</span></h2>
+            <p class="hero-focus">Reliability Experiences <span aria-hidden="true">&middot;</span> Messaging Platforms <span aria-hidden="true">&middot;</span> AI-Enabled UX</p>
             <p>Building and scaling reliability and proactive customer experiences through experience strategy, platform governance, and AI-enabled design.</p>
             <a href="#portfolio" class="btn">View My Work</a>
         </div>
@@ -108,7 +111,7 @@
             <h2>Career</h2>
             <div class="brand-logos">
                 <div class="brand-item">
-                    <img src="Xfinity-logo.png" alt="Xfinity Logo" decoding="async">
+                    <img width="3840" height="2160" src="Xfinity-logo.png" alt="Xfinity Logo" decoding="async">
                     <p>Xfinity</p>
                 </div>
             </div>
@@ -168,7 +171,7 @@
                     </div>
                 </div>
                 <div class="featured-hook-image">
-                    <img src="sv-today-desktop.jpg" alt="Stat Verdict today: the Diablo IV loot scanner with a single upload card, live event timers, and Scanner, Loadout, History, and Weekly navigation" loading="lazy">
+                    <img width="1600" height="1000" src="sv-today-desktop.jpg" alt="Stat Verdict today: the Diablo IV loot scanner with a single upload card, live event timers, and Scanner, Loadout, History, and Weekly navigation" loading="lazy">
                 </div>
             </div>
         </div>
@@ -177,12 +180,12 @@
         <div class="container">
             <h2>My Work</h2>
             <div class="carousel-wrapper">
-                <button id="prevBtn" class="carousel-btn prev-btn" aria-label="Previous Project"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" id="prevBtn" class="carousel-btn prev-btn" aria-label="Previous Project"><i class="fas fa-chevron-left"></i></button>
                 <div class="portfolio-grid">
                     
                     <div class="project-card">
                         <div class="image-container">
-                            <img src="sv-today-desktop.jpg" alt="Stat Verdict AI loot analyzer, current production scanner" decoding="async">
+                            <img width="1600" height="1000" src="sv-today-desktop.jpg" alt="Stat Verdict AI loot analyzer, current production scanner" decoding="async">
                         </div>
                         <p class="project-origin"><span>Origin story</span> Concept: Horadric &ndash; AI Build Companion</p>
                         <h3>Stat Verdict &#8212; AI Loot Analyzer</h3>
@@ -199,7 +202,7 @@
 
                     <div class="project-card">
                         <div class="image-container">
-                            <img src="fairway-image.jpg" alt="Fairway AI App Interface" decoding="async">
+                            <img width="1400" height="764" src="fairway-image.jpg" alt="Fairway AI App Interface" decoding="async">
                         </div>
                         <h3>Concept: Fairway &#8212; The AI Golf Concierge</h3>
                         <p class="role">Role: Lead Product Designer & Conversational Strategist</p>
@@ -214,7 +217,7 @@
                     
                     <div class="project-card">
                         <div class="image-container">
-                            <img src="device%20lights.jpg" alt="Xfinity Device Lights Project" decoding="async">
+                            <img width="600" height="540" src="device%20lights.jpg" alt="Xfinity Device Lights Project" decoding="async">
                         </div>
                         <h3>Xfinity Device Lights</h3>
                         <p class="role">Role: Experience and Conversational Designer</p>
@@ -229,7 +232,7 @@
 
                     <div class="project-card">
                         <div class="image-container">
-                            <img src="WIMFW.jpg" alt="Xfinity Inclement Weather Alerts" decoding="async">
+                            <img width="600" height="540" src="WIMFW.jpg" alt="Xfinity Inclement Weather Alerts" decoding="async">
                         </div>
                         <h3>Xfinity Inclement Weather Alerts</h3>
                         <p class="role">Role: Lead Message Experience Designer</p>
@@ -244,7 +247,7 @@
 
                     <div class="project-card">
                         <div class="image-container">
-                            <img src="single%20home.jpg" alt="Single-Home Network Impairment Experience" decoding="async">
+                            <img width="600" height="540" src="single%20home.jpg" alt="Single-Home Network Impairment Experience" decoding="async">
                         </div>
                         <h3>Single-Home Network Impairment Experience</h3>
                         <p class="role">Role: UX Designer - Creation, Testing & Scaling</p>
@@ -259,7 +262,7 @@
 
                     <div class="project-card">
                         <div class="image-container">
-                            <img src="XOC.jpg" alt="Xfinity On Campus Project" decoding="async">
+                            <img width="600" height="540" src="XOC.jpg" alt="Xfinity On Campus Project" decoding="async">
                         </div>
                         <h3>Xfinity On Campus</h3>
                         <p class="role">Role: UX Designer, Conversational Designer</p>
@@ -272,7 +275,7 @@
                         <a href="#" class="btn-small view-project-btn" data-project-id="xfinity-on-campus">View Project</a>
                     </div>
                 </div>
-                <button id="nextBtn" class="carousel-btn next-btn" aria-label="Next Project"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" id="nextBtn" class="carousel-btn next-btn" aria-label="Next Project"><i class="fas fa-chevron-right"></i></button>
             </div>
             <div class="carousel-dots"></div>
         </div>
@@ -318,19 +321,21 @@
         </div>
     </section>
 
+    </main>
+
     <footer>
         <div class="container">
             <p>&copy; <span id="current-year"></span> Daniel Romeyn. All rights reserved.</p>
         </div>
     </footer>
 
-    <div id="projectModal" class="modal">
+    <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" tabindex="-1">
         <div class="modal-content">
-            <span class="close-button">&times;</span>
-            <h3 id="modal-project-title"></h3>
+            <button type="button" class="close-button" aria-label="Close project details">&times;</button>
+            <h3 id="modal-project-title">Project</h3>
             <p id="modal-project-role"></p>
             <div class="modal-project-image-container">
-                <img id="modal-project-image" alt="Project Image">
+                <img id="modal-project-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
             </div>
             <p id="modal-project-description"></p>
             <div id="modal-project-tags" class="project-tags"></div>

@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <script>
+        document.documentElement.classList.add('js');
         /* Retry an image once if a flaky network drops it */
         window.addEventListener('error', function (e) {
             var img = e.target;
@@ -34,7 +35,10 @@
             --light-grey:     #f8f9fa;
             --off-white:      #ffffff;
             --text:           #333333;
-            --grey-text:      #6c757d;
+            --grey-text:      #626a73;
+            --primary-ink:    #4b6cb0;  /* primary for text and white-on-blue (WCAG AA) */
+            --green-ink:      #1f7f47;
+            --red-ink:        #c0392b;
             --light-blue-bg:  #e0e6f1;
             --lighter-blue:   #f0f4f8;
             --accent-red:     #e74c3c;
@@ -77,7 +81,7 @@
         }
 
         a {
-            color: var(--primary);
+            color: var(--primary-ink);
             text-decoration: none;
             -webkit-transition: color 0.25s;
             transition: color 0.25s;
@@ -128,7 +132,7 @@
             color: var(--dark-blue);
         }
         .site-header .brand i {
-            color: var(--primary);
+            color: var(--primary-ink);
             margin-left: 5px;
             font-size: 0.82em;
         }
@@ -144,7 +148,7 @@
             -webkit-transition: color 0.25s;
             transition: color 0.25s;
         }
-        .back-link:hover { color: var(--primary); }
+        .back-link:hover { color: var(--primary-ink); }
 
         /* ════════════════════════
            HERO
@@ -185,7 +189,7 @@
             margin-bottom: 15px;
             max-width: 660px;
         }
-        .case-hero h1 span { color: var(--primary); }
+        .case-hero h1 span { color: var(--primary-ink); }
         .case-hero .subtitle {
             font-size: 1.08rem;
             opacity: 0.82;
@@ -214,7 +218,7 @@
             font-size: 0.8rem;
             font-weight: 600;
         }
-        .meta-pill i { color: var(--primary); font-size: 0.85em; }
+        .meta-pill i { color: var(--primary-ink); font-size: 0.85em; }
 
         /* ════════════════════════
            STATS BAR
@@ -243,7 +247,7 @@
             font-family: 'Montserrat', sans-serif;
             font-size: 1.85rem;
             font-weight: 800;
-            color: var(--primary);
+            color: var(--primary-ink);
             line-height: 1.1;
         }
         .stat-block .label {
@@ -274,7 +278,7 @@
             height: 32px;
             min-width: 32px;
             border-radius: 50%;
-            background-color: var(--primary);
+            background-color: var(--primary-ink);
             color: #ffffff;
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
@@ -339,7 +343,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: var(--primary);
+            color: var(--primary-ink);
             margin-bottom: 5px;
         }
         .overview-card .oc-value {
@@ -465,13 +469,13 @@
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
-            color: var(--primary);
+            color: var(--primary-ink);
             background-color: var(--lighter-blue);
             border-radius: 999px;
             padding: 3px 9px;
             margin-bottom: 8px;
         }
-        .evo-step.is-today .evo-era { background-color: var(--accent-green); color: #fff; }
+        .evo-step.is-today .evo-era { background-color: var(--green-ink); color: #fff; }
         .evo-shot {
             aspect-ratio: 9 / 17;
             border-radius: var(--radius-lg);
@@ -506,7 +510,7 @@
             .evo-strip { grid-auto-columns: 62%; }
             .evo-hint { display: block; }
         }
-        #evolution { scroll-margin-top: 140px; }
+        #evolution { scroll-margin-top: 150px; }
 
         .swipe-dots { display: none; }
 
@@ -554,8 +558,8 @@
             padding: 8px 13px;
             border-top: 1px solid #dde3ed;
         }
-        .cap-label.before { color: var(--accent-red);   background-color: #fdf2f1; }
-        .cap-label.after  { color: var(--accent-green); background-color: #f0faf4; }
+        .cap-label.before { color: var(--red-ink);   background-color: #fdf2f1; }
+        .cap-label.after  { color: var(--green-ink); background-color: #f0faf4; }
 
         /* ── Pull quote ── */
         .pull-quote {
@@ -593,7 +597,7 @@
         .path-card.analyze {
             background: -webkit-linear-gradient(135deg,#eef2ff,#e8edf8);
             background:         linear-gradient(135deg,#eef2ff,#e8edf8);
-            border-color: var(--primary);
+            border-color: var(--primary-ink);
         }
         .path-card.compare {
             background: -webkit-linear-gradient(135deg,#f0faf4,#e8f5ed);
@@ -613,8 +617,8 @@
             font-size: 1rem;
             margin-bottom: 11px;
         }
-        .path-card.analyze .path-icon { background-color: var(--primary);      color: #fff; }
-        .path-card.compare .path-icon { background-color: var(--accent-green); color: #fff; }
+        .path-card.analyze .path-icon { background-color: var(--primary-ink);      color: #fff; }
+        .path-card.compare .path-icon { background-color: var(--green-ink); color: #fff; }
         .path-card .path-badge {
             display: inline-block;
             font-size: 0.66rem;
@@ -625,8 +629,8 @@
             border-radius: var(--radius-pill);
             margin-bottom: 9px;
         }
-        .path-card.analyze .path-badge { background-color: var(--primary);      color: #fff; }
-        .path-card.compare .path-badge { background-color: var(--accent-green); color: #fff; }
+        .path-card.analyze .path-badge { background-color: var(--primary-ink);      color: #fff; }
+        .path-card.compare .path-badge { background-color: var(--green-ink); color: #fff; }
         .path-card h3 {
             font-size: 0.98rem;
             font-weight: 700;
@@ -634,7 +638,7 @@
             margin-top: 0 !important;
         }
         .path-card.analyze h3 { color: var(--secondary); }
-        .path-card.compare h3 { color: var(--accent-green); }
+        .path-card.compare h3 { color: var(--green-ink); }
         .path-card p {
             font-size: 0.88rem !important;
             color: #555 !important;
@@ -660,7 +664,7 @@
             content: '\2192';
             position: absolute;
             left: 0;
-            color: var(--primary);
+            color: var(--primary-ink);
             font-weight: 700;
         }
 
@@ -687,7 +691,7 @@
             align-items: center;
             gap: 7px;
         }
-        .data-callout .dc-title i { color: var(--primary); }
+        .data-callout .dc-title i { color: var(--primary-ink); }
         .data-row {
             display: -webkit-flex;
             display: flex;
@@ -711,8 +715,8 @@
             letter-spacing: 0.8px;
             margin-bottom: 7px;
         }
-        .data-item.neg .di-label { color: var(--accent-red); }
-        .data-item.pos .di-label { color: var(--accent-green); }
+        .data-item.neg .di-label { color: var(--red-ink); }
+        .data-item.pos .di-label { color: var(--green-ink); }
         .data-item .di-metric {
             font-family: 'Montserrat', sans-serif;
             font-size: 1.6rem;
@@ -720,8 +724,8 @@
             line-height: 1.1;
             margin-bottom: 5px;
         }
-        .data-item.neg .di-metric { color: var(--accent-red); }
-        .data-item.pos .di-metric { color: var(--accent-green); }
+        .data-item.neg .di-metric { color: var(--red-ink); }
+        .data-item.pos .di-metric { color: var(--green-ink); }
         .data-item .di-desc { font-size: 0.82rem; color: #666; line-height: 1.5; }
 
         /* ── Phase timeline ── */
@@ -749,7 +753,7 @@
             height: 32px;
             min-width: 32px;
             border-radius: 50%;
-            background-color: var(--primary);
+            background-color: var(--primary-ink);
             color: #fff;
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
@@ -799,7 +803,7 @@
             font-family: 'Montserrat', sans-serif;
             font-size: 1.85rem;
             font-weight: 800;
-            color: var(--primary);
+            color: var(--primary-ink);
             line-height: 1.1;
             margin-bottom: 5px;
         }
@@ -861,24 +865,27 @@
 
         .site-footer {
             background-color: var(--charcoal);
-            color: #6c757d;
+            color: #adb5bd;
             text-align: center;
             padding: 20px 0;
             font-size: 0.85rem;
         }
 
         /* ── Scroll fade-in ── */
-        .fade-in {
+        .js .fade-in {
             opacity: 0;
             -webkit-transform: translateY(16px);
             transform: translateY(16px);
             -webkit-transition: opacity 0.5s ease-out, -webkit-transform 0.5s ease-out;
             transition: opacity 0.5s ease-out, transform 0.5s ease-out;
         }
-        .fade-in.visible {
+        .js .fade-in.visible {
             opacity: 1;
-            -webkit-transform: translateY(0);
-            transform: translateY(0);
+            -webkit-transform: none;
+            transform: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .js .fade-in { opacity: 1; -webkit-transform: none; transform: none; -webkit-transition: none; transition: none; }
         }
 
         /* ════════════════════════
@@ -994,10 +1001,10 @@
             text-decoration: none;
             transition: background 0.2s, color 0.2s;
         }
-        .section-nav a span { color: var(--primary); margin-right: 4px; }
-        .section-nav a:hover { background: var(--primary); color: #fff; }
+        .section-nav a span { color: var(--primary-ink); margin-right: 4px; }
+        .section-nav a:hover { background: var(--primary-ink); color: #fff; }
         .section-nav a:hover span { color: #fff; }
-        .case-block { scroll-margin-top: 140px; }
+        .case-block { scroll-margin-top: 150px; }
         @media (max-width: 768px) {
             .outcome-stats { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
             .outcome-card { min-width: 0 !important; padding: 16px 10px !important; }
@@ -1050,12 +1057,12 @@
             overflow: hidden;
         }
         .g-s { background: #2e5a9a; }
-        .g-a { background: var(--primary); }
-        .g-b { background: #9fb3dc; }
+        .g-a { background: var(--primary-ink); }
+        .g-b { background: #9fb3dc; color: var(--dark-blue) !important; }
         .g-c { background: #c4cfe6; color: var(--dark-blue) !important; }
         .g-d { background: #dfe5f1; color: var(--dark-blue) !important; }
-        .g-keep { background: var(--accent-green); }
-        .g-salv { background: #b0b8c1; }
+        .g-keep { background: var(--green-ink); }
+        .g-salv, .g-salv span { background: #b0b8c1; color: var(--dark-blue) !important; }
 
         /* ── Mini bar charts ── */
         .mini-bars {
@@ -1098,8 +1105,8 @@
         .data-item.pos .mini-bars span { background: var(--accent-green); }
         .data-item.neg .mini-bars span { background: var(--accent-red); }
         .mini-bars .mb.partial span { opacity: 0.45; }
-        .data-item.pos .mini-bars em { color: var(--accent-green); }
-        .data-item.neg .mini-bars em { color: var(--accent-red); }
+        .data-item.pos .mini-bars em { color: var(--green-ink); }
+        .data-item.neg .mini-bars em { color: var(--red-ink); }
 
         /* ── Live data ── */
         .live-badge {
@@ -1138,12 +1145,16 @@
             .case-block .outcome-card { min-width: 0; }
         }
 
+
+        /* Inline links in body copy are underlined so they don't rely on color alone */
+        .case-block p a, .period-note a { text-decoration: underline; text-underline-offset: 2px; }
+
         /* ═══ Motion & scrollytelling ═══ */
         @view-transition { navigation: auto; }
 
         /* Section menu: active chip + reading progress */
         .section-nav { position: -webkit-sticky; position: sticky; }
-        .section-nav a.is-active { background: var(--primary); color: #fff; }
+        .section-nav a.is-active { background: var(--primary-ink); color: #fff; }
         .section-nav a.is-active span { color: #fff; }
         .section-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; overflow: hidden; }
         .section-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent-green)); transform: scaleX(0); transform-origin: left; }
@@ -1219,14 +1230,17 @@
         .evo-dots li { width: 8px; height: 8px; border-radius: 50%; background: #cfd8e8; transition: background 0.3s, transform 0.3s; }
         .evo-dots li.is-active { background: var(--primary); transform: scale(1.35); }
         .evo-steps { list-style: none; margin: 0; padding: 0; }
-        .evo-text { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.32; transition: opacity 0.4s; }
+        /* Inactive steps stay fully readable; the active one gets an accent rule and a colored label */
+        .evo-text { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; border-left: 3px solid transparent; padding-left: 22px; transition: border-color 0.4s; }
+        .evo-text .evo-era { background-color: #e9edf3; color: var(--grey-text); transition: background-color 0.4s, color 0.4s; }
+        .evo-text.is-active { border-left-color: var(--primary); }
+        .evo-text.is-active .evo-era { background-color: var(--lighter-blue); color: var(--primary-ink); }
         .evo-text:first-child { min-height: 46vh; justify-content: flex-start; padding-top: 70px; }
         .evo-text:last-child { min-height: 52vh; }
-        .evo-text.is-active { opacity: 1; }
         .evo-text h4 { margin: 10px 0 8px; font-size: 1.35rem; color: var(--dark-blue); }
         .evo-text p { margin: 0; font-size: 1.02rem; line-height: 1.7; color: var(--grey-text); max-width: 34em; }
         .evo-text .evo-era { align-self: flex-start; }
-        .evo-text.is-today .evo-era { background-color: var(--accent-green); color: #fff; }
+        .evo-text.is-today .evo-era { background-color: var(--green-ink); color: #fff; }
 
         /* Before / after slider */
         .ba-slider { margin: 26px auto 30px; max-width: 360px; }
@@ -1240,7 +1254,7 @@
         }
         .ba-label { position: absolute; top: 12px; padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,0.6); pointer-events: none; }
         .ba-label-before { left: 12px; }
-        .ba-label-after { right: 12px; background: var(--accent-green); }
+        .ba-label-after { right: 12px; background: var(--green-ink); }
         .ba-frame input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
         .ba-frame:focus-within .ba-handle::after { outline: 3px solid var(--primary); outline-offset: 2px; }
         .ba-slider figcaption { margin-top: 10px; font-size: 0.8rem; font-style: italic; color: var(--grey-text); text-align: center; }
@@ -1248,6 +1262,21 @@
         @media (prefers-reduced-motion: reduce) {
             ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
             .evo-phone img, .evo-text, .pivot-dots i, .pivot-cap { transition: none !important; }
+        }
+    
+        /* Bar charts: date labels hang below the plot so the tallest bar's value never collides with the title */
+        .mini-bars { margin-bottom: 30px; }
+        .mini-bars .mb { position: relative; }
+        .mini-bars .mb small { position: absolute; top: 100%; left: 50%; -webkit-transform: translateX(-50%); transform: translateX(-50%); }
+        @media (max-width: 420px) { .mini-bars { margin-bottom: 42px; } }
+        .mini-bars:not(:has(small)) { margin-bottom: 12px; }
+        /* Legibility floor: small uppercase labels never drop below 12px (kept last so it wins) */
+        .stat-block .label, .overview-card .oc-label, .outcome-card .oc-lbl, .data-item .di-label,
+        .mini-bars .mb small, .evo-era, .ba-label, .path-card .path-badge, .live-badge { font-size: 0.75rem !important; }
+        .mini-bars .mb { min-width: 0; }
+        @media (max-width: 420px) {
+            .mini-bars { gap: 5px; }
+            .mini-bars .mb small { white-space: normal; width: -webkit-min-content; width: min-content; text-align: center; line-height: 1.15; }
         }
     </style>
 </head>
@@ -1265,6 +1294,7 @@
     </header>
 
     <!-- ══ HERO ══ -->
+    <main id="main">
     <section class="case-hero">
         <div class="container">
             <span class="tag">Featured AI Product Case Study</span>
@@ -1315,7 +1345,7 @@
     </nav>
 
     <!-- ══ BODY ══ -->
-    <main class="case-body">
+    <div class="case-body">
         <div class="container">
 
             <!-- ── 01 THE PROBLEM ── -->
@@ -1344,7 +1374,7 @@
 
                 <!-- image%2034.jpg: The verdict card — Harlequin Crest / mythic / KEEP / S-Tier. -->
                 <div class="img-phone">
-                    <img src="image%2034.jpg" alt="Stat Verdict analysis result showing Harlequin Crest evaluated as S-Tier KEEP with Copy for Discord, Check Price, and Search Trade actions" loading="lazy">
+                    <img width="622" height="1353" src="image%2034.jpg" alt="Stat Verdict analysis result showing Harlequin Crest evaluated as S-Tier KEEP with Copy for Discord, Check Price, and Search Trade actions" loading="lazy">
                     <div class="cap">The verdict card &mdash; item name, rarity, a binary recommendation (KEEP), a tier grade (S), and a plain-language insight. This is the moment that replaces 15 minutes of manual research.</div>
                 </div>
 
@@ -1462,40 +1492,40 @@
                 <h3 id="evolution">How the Interface Evolved</h3>
                 <p>Every screen below shipped to real players. Read left to right, it&rsquo;s the same product getting simpler at the front door and deeper behind it.</p>
 
-                <ol class="evo-strip" aria-label="Stat Verdict interface timeline, from the first Horadric AI beta to today">
+                <ol class="evo-strip" tabindex="0" aria-label="Stat Verdict interface timeline, from the first Horadric AI beta to today">
                     <li class="evo-step">
                         <span class="evo-era">V0 &middot; Beta</span>
-                        <div class="evo-shot"><img src="landing%20page.jpg" alt="The original Horadric.AI splash screen: the multi-modal loot companion for Diablo 4, with a yellow Scan Loot button and a My Stash link" loading="lazy"></div>
+                        <div class="evo-shot"><img width="430" height="910" src="landing%20page.jpg" alt="The original Horadric.AI splash screen: the multi-modal loot companion for Diablo 4, with a yellow Scan Loot button and a My Stash link" loading="lazy"></div>
                         <h4>Horadric AI&rsquo;s front door</h4>
                         <p>Where it started, as <em>Concept: Horadric &ndash; AI Build Companion</em>: a splash screen, one call to action, and a &ldquo;stash&rdquo; nobody asked for.</p>
                     </li>
                     <li class="evo-step">
                         <span class="evo-era">V0 &middot; Beta</span>
-                        <div class="evo-shot"><img src="running%20the%20demo.png" alt="Horadric AI v1.1 scanner asking players to paste their own Gemini API key, pick a class, and upload a screenshot before Identify Item" loading="lazy"></div>
+                        <div class="evo-shot"><img width="388" height="839" src="running%20the%20demo.png" alt="Horadric AI v1.1 scanner asking players to paste their own Gemini API key, pick a class, and upload a screenshot before Identify Item" loading="lazy"></div>
                         <h4>The API key gate</h4>
                         <p>Players had to paste their own Gemini key before a first scan. This is the friction the 48-hour pivot removed.</p>
                     </li>
                     <li class="evo-step">
                         <span class="evo-era">V1 &middot; Pivot</span>
-                        <div class="evo-shot"><img src="image%2035.jpg" alt="Horadric AI V1 scanner with an item screenshot loaded and three buttons: Analyze Item, Compare Item, and Try Demo" loading="lazy"></div>
+                        <div class="evo-shot"><img width="620" height="1345" src="image%2035.jpg" alt="Horadric AI V1 scanner with an item screenshot loaded and three buttons: Analyze Item, Compare Item, and Try Demo" loading="lazy"></div>
                         <h4>Two named paths</h4>
                         <p>No key. Upload first, then Analyze or Compare, with Try Demo for anyone not ready to commit.</p>
                     </li>
                     <li class="evo-step">
                         <span class="evo-era">V1 &middot; Pivot</span>
-                        <div class="evo-shot"><img src="image%2033.jpg" alt="An eight-step Welcome to Horadric AI onboarding tour overlaying the V1 scanner" loading="lazy"></div>
+                        <div class="evo-shot"><img width="623" height="1349" src="image%2033.jpg" alt="An eight-step Welcome to Horadric AI onboarding tour overlaying the V1 scanner" loading="lazy"></div>
                         <h4>An eight-step tour</h4>
                         <p>First-run onboarding explained the tool before the first scan.</p>
                     </li>
                     <li class="evo-step">
                         <span class="evo-era">Rebrand</span>
-                        <div class="evo-shot"><img src="image%2031.jpg" alt="The Stat Verdict landing page: Master Your ARPG Loot, an early access signup, and community metrics" loading="lazy"></div>
+                        <div class="evo-shot"><img width="623" height="1350" src="image%2031.jpg" alt="The Stat Verdict landing page: Master Your ARPG Loot, an early access signup, and community metrics" loading="lazy"></div>
                         <h4>A front door that got in the way</h4>
                         <p>The platform landing page sold the vision but put marketing and a game picker between players and the scanner. The next release removed it.</p>
                     </li>
                     <li class="evo-step is-today">
                         <span class="evo-era">Simplified &middot; Today</span>
-                        <div class="evo-shot"><img src="sv-today-scanner.jpg" alt="Today's Stat Verdict scanner on a phone: a New here? banner, a single Upload Image card with an example tooltip, and a bottom tab bar for Scanner, Loadout, History, and More" loading="lazy"></div>
+                        <div class="evo-shot"><img width="620" height="1055" src="sv-today-scanner.jpg" alt="Today's Stat Verdict scanner on a phone: a New here? banner, a single Upload Image card with an example tooltip, and a bottom tab bar for Scanner, Loadout, History, and More" loading="lazy"></div>
                         <h4>The scanner is the homepage</h4>
                         <p>No landing page. One upload handles analyze and compare, with every feature organized around the scan.</p>
                     </li>
@@ -1504,14 +1534,14 @@
 
                 <h3>Where It Is Today</h3>
                 <div class="img-today">
-                    <img src="sv-today-desktop.jpg" alt="Stat Verdict on desktop today: top navigation for Scanner, Loadout, History, Weekly, and More; a New here? banner; Live Events with a Helltide timer; and an Upload Image card with Best, Works, and Avoid capture examples" loading="lazy">
+                    <img width="1600" height="1000" src="sv-today-desktop.jpg" alt="Stat Verdict on desktop today: top navigation for Scanner, Loadout, History, Weekly, and More; a New here? banner; Live Events with a Helltide timer; and an Upload Image card with Best, Works, and Avoid capture examples" loading="lazy">
                     <div class="cap">The production scanner on desktop. Capture guidance (Best / Works / Avoid) sits right in the upload card, and live Helltide timers give players a reason to keep the tab open.</div>
                 </div>
                 <p>The simplification started with one question: what stands between a player and their first scan? The rebrand&rsquo;s landing page did, and so did choosing between Analyze and Compare. Both are gone: the scanner is the homepage, and the current version reads intent from the screenshot instead. Everything else is organized around the scan:</p>
                 <figure class="ba-slider" style="--pos: 50%">
                     <div class="ba-frame">
-                        <img class="ba-after" src="sv-today-scanner.jpg" alt="After: today&rsquo;s Stat Verdict scanner, with the upload card as the first thing on the page" loading="lazy">
-                        <div class="ba-before"><img src="image%2031.jpg" alt="Before: the rebrand landing page, with marketing copy and an email signup ahead of the scanner" loading="lazy"></div>
+                        <img width="620" height="1055" class="ba-after" src="sv-today-scanner.jpg" alt="After: today&rsquo;s Stat Verdict scanner, with the upload card as the first thing on the page" loading="lazy">
+                        <div class="ba-before"><img width="623" height="1350" src="image%2031.jpg" alt="Before: the rebrand landing page, with marketing copy and an email signup ahead of the scanner" loading="lazy"></div>
                         <span class="ba-label ba-label-before" aria-hidden="true">Rebrand</span>
                         <span class="ba-label ba-label-after" aria-hidden="true">Today</span>
                         <span class="ba-handle" aria-hidden="true"></span>
@@ -1527,11 +1557,11 @@
                 </ul>
                 <div class="img-pair" role="region" aria-label="Today&rsquo;s Loadout and Grade the Item screens" tabindex="0">
                     <div class="img-col">
-                        <img src="sv-today-loadout.jpg" alt="Stat Verdict Loadout page: pick a class to unlock synergy scoring, then add kept items from the scanner" loading="lazy">
+                        <img width="620" height="1055" src="sv-today-loadout.jpg" alt="Stat Verdict Loadout page: pick a class to unlock synergy scoring, then add kept items from the scanner" loading="lazy">
                         <div class="cap">Loadout: a kept item can be equipped here and scored for build synergy.</div>
                     </div>
                     <div class="img-col">
-                        <img src="sv-today-weekly.jpg" alt="Stat Verdict weekly Grade the Item quiz showing a rare pair of boots for players to guess the scanner&rsquo;s grade" loading="lazy">
+                        <img width="620" height="1055" src="sv-today-weekly.jpg" alt="Stat Verdict weekly Grade the Item quiz showing a rare pair of boots for players to guess the scanner&rsquo;s grade" loading="lazy">
                         <div class="cap">Grade the Item: one item every Monday, built to bring players back between loot sessions.</div>
                     </div>
                 </div>
@@ -1549,7 +1579,7 @@
                 <p>The V0 data proved the core &ldquo;Analyze&rdquo; loop delivered real value; the V1 redesign proved that removing friction brought more people to it.</p>
 
                 <div class="img-wide">
-                    <img src="image%2030.jpg" alt="Google Analytics dashboard showing 12m 47s average engagement time, a 3 second bounce on the V0 landing page, and 498 active users from organic social traffic" loading="lazy">
+                    <img width="1400" height="672" src="image%2030.jpg" alt="Google Analytics dashboard showing 12m 47s average engagement time, a 3 second bounce on the V0 landing page, and 498 active users from organic social traffic" loading="lazy">
                     <div class="cap">Google Analytics, V0 beta &mdash; a 12m 47s engaged session for players who cleared the friction barrier, against a 3-second bounce for the majority. 498 users, 100% organic.</div>
                 </div>
 
@@ -1631,7 +1661,7 @@
                     <div class="data-row">
                         <div class="data-item pos">
                             <div class="di-label">Weekly visitors (Google Analytics)</div>
-                            <div class="mini-bars" aria-label="Weekly visitors: 66, 71, 79, 88">
+                            <div class="mini-bars" role="img" aria-label="Weekly visitors: 66, 71, 79, 88">
                                 <div class="mb"><span style="height:75%"></span><em>66</em></div>
                                 <div class="mb"><span style="height:81%"></span><em>71</em></div>
                                 <div class="mb"><span style="height:90%"></span><em>79</em></div>
@@ -1641,7 +1671,7 @@
                         </div>
                         <div class="data-item neg">
                             <div class="di-label">Weekly players who scanned</div>
-                            <div class="mini-bars" aria-label="Weekly players: Nov 9 15, Nov 16 9, Nov 23 6, Nov 30 8, Dec 7 7 (partial week)">
+                            <div class="mini-bars" role="img" aria-label="Weekly players: Nov 9 15, Nov 16 9, Nov 23 6, Nov 30 8, Dec 7 7 (partial week)">
                                 <div class="mb"><span style="height:100%"></span><em>15</em><small>Nov 9</small></div>
                                 <div class="mb"><span style="height:60%"></span><em>9</em><small>Nov 16</small></div>
                                 <div class="mb"><span style="height:40%"></span><em>6</em><small>Nov 23</small></div>
@@ -1698,7 +1728,7 @@
             </div>
 
         </div><!-- /container -->
-    </main>
+    </div>
 
     <!-- ══ CTA ══ -->
     <section class="case-cta">
@@ -1711,6 +1741,8 @@
     </section>
 
     <!-- ══ FOOTER ══ -->
+    </main>
+
     <footer class="site-footer">
         <div class="container">
             <p>&copy; <span id="yr"></span> Daniel Romeyn. All rights reserved.</p>
