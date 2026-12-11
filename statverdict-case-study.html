@@ -1043,8 +1043,8 @@
             display: flex;
             align-items: flex-end;
             gap: 8px;
-            height: 110px;
-            margin: 10px 0 12px;
+            height: 80px;            /* plot area; value labels sit above it */
+            margin: 40px 0 12px;
         }
         .mini-bars .mb {
             flex: 1;
@@ -1059,6 +1059,8 @@
             max-width: 40px;
             border-radius: 4px 4px 0 0;
             order: 2;
+            -webkit-flex-shrink: 0;
+            flex-shrink: 0;
         }
         .mini-bars .mb em {
             font-style: normal;
@@ -1115,6 +1117,118 @@
         @media (min-width: 769px) {
             .case-block .outcome-stats { display: grid; grid-template-columns: repeat(4, 1fr); }
             .case-block .outcome-card { min-width: 0; }
+        }
+
+        /* ═══ Motion & scrollytelling ═══ */
+        @view-transition { navigation: auto; }
+
+        /* Section menu: active chip + reading progress */
+        .section-nav { position: -webkit-sticky; position: sticky; }
+        .section-nav a.is-active { background: var(--primary); color: #fff; }
+        .section-nav a.is-active span { color: #fff; }
+        .section-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; overflow: hidden; }
+        .section-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent-green)); transform: scaleX(0); transform-origin: left; }
+
+        /* Bars that grow into place */
+        .motion-ready .grade-bar > * { transform: scaleX(0); transform-origin: left; transition: transform 0.9s cubic-bezier(.2,.7,.2,1); }
+        .motion-ready .grade-bar > *:nth-child(2) { transition-delay: 0.08s; }
+        .motion-ready .grade-bar > *:nth-child(3) { transition-delay: 0.16s; }
+        .motion-ready .grade-bar > *:nth-child(4) { transition-delay: 0.24s; }
+        .motion-ready .grade-bar > *:nth-child(5) { transition-delay: 0.32s; }
+        .motion-ready .grade-bar.is-grown > * { transform: none; }
+        .motion-ready .mini-bars span { transform: scaleY(0); transform-origin: bottom; transition: transform 0.8s cubic-bezier(.2,.7,.2,1); }
+        .motion-ready .mini-bars > :nth-child(2) span { transition-delay: 0.06s; }
+        .motion-ready .mini-bars > :nth-child(3) span { transition-delay: 0.12s; }
+        .motion-ready .mini-bars > :nth-child(4) span { transition-delay: 0.18s; }
+        .motion-ready .mini-bars > :nth-child(5) span { transition-delay: 0.24s; }
+        .motion-ready .mini-bars > :nth-child(6) span { transition-delay: 0.30s; }
+        .motion-ready .mini-bars > :nth-child(7) span { transition-delay: 0.36s; }
+        .motion-ready .mini-bars > :nth-child(8) span { transition-delay: 0.42s; }
+        .motion-ready .mini-bars.is-grown span { transform: none; }
+
+        /* The 48-hour pivot in 100 visitors */
+        .pivot-viz { margin: 30px 0 34px; }
+        .pivot-sticky {
+            background: var(--dark-blue);
+            color: #fff;
+            border-radius: var(--radius-lg);
+            padding: 26px 24px;
+            box-shadow: var(--shadow-md);
+        }
+        .pivot-viz .pivot-kicker { margin: 0 0 16px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #aebfe6; }
+        .pivot-dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 8px; max-width: 600px; margin: 0 auto 20px; }
+        .pivot-dots i { display: block; aspect-ratio: 1; border-radius: 50%; background: #8fa8dc; transition: transform 0.45s cubic-bezier(.2,.7,.2,1), opacity 0.45s, background-color 0.45s, box-shadow 0.45s; }
+        .pivot-caps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+        .pivot-viz .pivot-cap { margin: 0; font-size: 1rem; line-height: 1.5; color: #d6deef; }
+        .pivot-cap strong { color: #fff; }
+        /* Static (final) state: no JS, reduced motion */
+        .pivot-dots i.b { opacity: 0.22; background: #8a93a6; }
+        .pivot-dots i.s { background: var(--accent-green); }
+        /* Scroll-driven state */
+        .pivot-viz.is-scrolly { height: 260vh; }
+        .pivot-viz.is-scrolly .pivot-sticky { position: -webkit-sticky; position: sticky; top: 150px; }
+        .pivot-viz.is-scrolly .pivot-dots i { opacity: 0; transform: scale(0.4); background: #8fa8dc; box-shadow: none; }
+        .pivot-viz.is-scrolly .pivot-dots i.on { opacity: 1; transform: none; }
+        .pivot-viz.is-scrolly .pivot-dots i.on.gone { opacity: 0.18; transform: translateY(10px) scale(0.75); background: #8a93a6; }
+        .pivot-viz.is-scrolly .pivot-dots i.on.lit { background: var(--accent-green); transform: scale(1.12); box-shadow: 0 0 10px rgba(39,174,96,0.65); }
+        .pivot-viz.is-scrolly .pivot-caps { position: relative; min-height: 4.6em; }
+        .pivot-viz.is-scrolly .pivot-cap { position: absolute; inset: 0 0 auto; opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s; }
+        .pivot-viz.is-scrolly .pivot-cap.is-active { opacity: 1; transform: none; }
+
+        /* Pinned phone: the interface timeline as scrollytelling (wide screens) */
+        .evo-scrolly { display: none; }
+        @media (min-width: 960px) {
+            .has-evo-scrolly .evo-strip, .has-evo-scrolly .evo-hint { display: none; }
+            .has-evo-scrolly .evo-scrolly { display: grid; grid-template-columns: 300px 1fr; gap: 56px; margin: 24px 0 30px; }
+        }
+        .evo-stage { position: -webkit-sticky; position: sticky; top: 150px; align-self: start; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+        .evo-phone {
+            position: relative; width: 270px; aspect-ratio: 9 / 18.5;
+            border-radius: 38px; padding: 12px; background: #11131a;
+            box-shadow: 0 0 0 2px #2a2e3a, 0 22px 50px rgba(20,30,60,0.35);
+            transition: box-shadow 0.5s;
+        }
+        .evo-phone.is-today { box-shadow: 0 0 0 3px var(--accent-green), 0 22px 50px rgba(39,174,96,0.3); }
+        .evo-notch { position: absolute; top: 18px; left: 50%; width: 70px; height: 18px; margin-left: -35px; border-radius: 10px; background: #000; z-index: 2; }
+        .evo-phone img {
+            position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px);
+            object-fit: cover; object-position: top; border-radius: 27px;
+            opacity: 0; transform: scale(0.97); transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+        .evo-phone img.is-active { opacity: 1; transform: none; }
+        .evo-dots { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; }
+        .evo-dots li { width: 8px; height: 8px; border-radius: 50%; background: #cfd8e8; transition: background 0.3s, transform 0.3s; }
+        .evo-dots li.is-active { background: var(--primary); transform: scale(1.35); }
+        .evo-steps { list-style: none; margin: 0; padding: 0; }
+        .evo-text { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.32; transition: opacity 0.4s; }
+        .evo-text:first-child { min-height: 46vh; justify-content: flex-start; padding-top: 70px; }
+        .evo-text:last-child { min-height: 52vh; }
+        .evo-text.is-active { opacity: 1; }
+        .evo-text h4 { margin: 10px 0 8px; font-size: 1.35rem; color: var(--dark-blue); }
+        .evo-text p { margin: 0; font-size: 1.02rem; line-height: 1.7; color: var(--grey-text); max-width: 34em; }
+        .evo-text .evo-era { align-self: flex-start; }
+        .evo-text.is-today .evo-era { background-color: var(--accent-green); color: #fff; }
+
+        /* Before / after slider */
+        .ba-slider { margin: 26px auto 30px; max-width: 360px; }
+        .ba-frame { position: relative; aspect-ratio: 620 / 1055; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); background: #111; touch-action: pan-y; }
+        .ba-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+        .ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); -webkit-clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+        .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 8px rgba(0,0,0,0.5); pointer-events: none; }
+        .ba-handle::after {
+            content: '\2039\00a0\203A'; position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px;
+            border-radius: 50%; background: #fff; color: var(--dark-blue); font-size: 1.2rem; font-weight: 700; line-height: 38px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+        }
+        .ba-label { position: absolute; top: 12px; padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,0.6); pointer-events: none; }
+        .ba-label-before { left: 12px; }
+        .ba-label-after { right: 12px; background: var(--accent-green); }
+        .ba-frame input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
+        .ba-frame:focus-within .ba-handle::after { outline: 3px solid var(--primary); outline-offset: 2px; }
+        .ba-slider figcaption { margin-top: 10px; font-size: 0.8rem; font-style: italic; color: var(--grey-text); text-align: center; }
+
+        @media (prefers-reduced-motion: reduce) {
+            ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+            .evo-phone img, .evo-text, .pivot-dots i, .pivot-cap { transition: none !important; }
         }
     </style>
 </head>
@@ -1314,6 +1428,18 @@
                     </li>
                 </ul>
 
+                <div class="pivot-viz" data-pivot>
+                    <div class="pivot-sticky">
+                        <p class="pivot-kicker">The 48-hour pivot, in 100 visitors</p>
+                        <div class="pivot-dots" role="img" aria-label="Of every 100 V0 visitors, 60 left within 3 seconds and 40 stayed an average of 12 minutes 47 seconds."></div>
+                        <ol class="pivot-caps">
+                            <li class="pivot-cap"><strong>100 players</strong> found the V0 beta through Reddit and social, with zero paid marketing.</li>
+                            <li class="pivot-cap"><strong>60 left within 3 seconds</strong>, before ever seeing a verdict. The API key gate stood between them and the scanner.</li>
+                            <li class="pivot-cap"><strong>40 stayed 12m 47s</strong> and scanned about 7 items each. The product worked; the entry didn&rsquo;t.</li>
+                        </ol>
+                    </div>
+                </div>
+
                 <h3 id="evolution">How the Interface Evolved</h3>
                 <p>Every screen below shipped to real players. Read left to right, it&rsquo;s the same product getting simpler at the front door and deeper behind it.</p>
 
@@ -1363,6 +1489,17 @@
                     <div class="cap">The production scanner on desktop. Capture guidance (Best / Works / Avoid) sits right in the upload card, and live Helltide timers give players a reason to keep the tab open.</div>
                 </div>
                 <p>The simplification started with one question: what stands between a player and their first scan? The rebrand&rsquo;s landing page did, and so did choosing between Analyze and Compare. Both are gone: the scanner is the homepage, and the current version reads intent from the screenshot instead. Everything else is organized around the scan:</p>
+                <figure class="ba-slider" style="--pos: 50%">
+                    <div class="ba-frame">
+                        <img class="ba-after" src="sv-today-scanner.jpg" alt="After: today&rsquo;s Stat Verdict scanner, with the upload card as the first thing on the page" loading="lazy">
+                        <div class="ba-before"><img src="image%2031.jpg" alt="Before: the rebrand landing page, with marketing copy and an email signup ahead of the scanner" loading="lazy"></div>
+                        <span class="ba-label ba-label-before" aria-hidden="true">Rebrand</span>
+                        <span class="ba-label ba-label-after" aria-hidden="true">Today</span>
+                        <span class="ba-handle" aria-hidden="true"></span>
+                        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the rebrand landing page with today&rsquo;s scanner">
+                    </div>
+                    <figcaption>Drag to compare: the rebrand&rsquo;s landing page versus the scanner-first homepage that replaced it.</figcaption>
+                </figure>
                 <ul class="case-list">
                     <li><strong>A one-line welcome instead of an eight-step tour</strong> &mdash; &ldquo;Scan your first item&rdquo; is the whole onboarding, because the drop-off happens before the first scan.</li>
                     <li><strong>Capture guidance in the upload card</strong> &mdash; examples of a good screenshot, since about 1 in 7 scans came back with a cropped or low-confidence warning.</li>
@@ -1561,6 +1698,7 @@
     </footer>
 
     <script src="live-stats.js" defer></script>
+    <script src="motion.js" defer></script>
     <script>
         document.getElementById('yr').textContent = new Date().getFullYear();
 

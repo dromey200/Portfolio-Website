@@ -114,6 +114,7 @@
             el.classList.add('is-live');
             el.textContent = 'Live · updated ' + updated;
         });
+        try { document.dispatchEvent(new CustomEvent('livestats:rendered')); } catch (e) { /* old browsers */ }
     }
 
     var controller = 'AbortController' in window ? new AbortController() : null;

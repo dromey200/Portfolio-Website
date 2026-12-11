@@ -1463,3 +1463,79 @@ footer p {
     .featured-hook { gap: 30px; }
     .featured-hook-image img { max-height: 260px; }
 }
+
+
+/* ═══ Motion & scrollytelling ═══ */
+@view-transition { navigation: auto; }
+
+/* Career timeline that fills as you scroll */
+.career-timeline {
+    position: relative;
+    list-style: none;
+    max-width: 640px;
+    margin: 40px auto 0;
+    padding: 0 0 0 34px;
+    text-align: left;
+}
+.career-timeline::before,
+.career-timeline::after {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 3px;
+    background: #dfe5ef;
+}
+.career-timeline::after {
+    background: linear-gradient(180deg, var(--primary-color), #27ae60);
+    transform: scaleY(1);
+    transform-origin: top;
+}
+.motion-ready .career-timeline:not(.is-complete)::after { transform: scaleY(var(--ct-p, 0)); }
+.career-timeline li {
+    position: relative;
+    padding: 0 0 28px;
+}
+.career-timeline li:last-child { padding-bottom: 0; }
+.career-timeline li::before {
+    content: '';
+    position: absolute;
+    left: -31px;
+    top: 4px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--primary-color);
+    transition: background-color 0.35s, border-color 0.35s, transform 0.35s;
+}
+.motion-ready .career-timeline:not(.is-complete) li::before { border-color: #cfd8e8; }
+.motion-ready .career-timeline li.is-reached::before { border-color: var(--primary-color); background: var(--primary-color); transform: scale(1.15); }
+.career-timeline li.is-current::before,
+.motion-ready .career-timeline li.is-current.is-reached::before,
+.motion-ready .career-timeline.is-complete li.is-current::before { border-color: #27ae60; background: #27ae60; box-shadow: 0 0 0 5px rgba(39, 174, 96, 0.18); }
+.motion-ready .career-timeline:not(.is-complete) li.is-current:not(.is-reached)::before { background: #fff; border-color: #cfd8e8; box-shadow: none; }
+.career-timeline .ct-date {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-color);
+}
+.career-timeline strong {
+    display: block;
+    margin: 2px 0 3px;
+    font-size: 1.05rem;
+    color: var(--dark-blue);
+}
+.career-timeline strong em { font-weight: 400; font-size: 0.9rem; color: var(--grey-text); }
+.career-timeline .ct-desc { display: block; font-size: 0.95rem; line-height: 1.5; color: #555; }
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+    .career-timeline li::before { transition: none; }
+}
