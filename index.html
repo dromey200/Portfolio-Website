@@ -24,6 +24,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <script>
+        /* Retry an image once if a flaky network drops it */
+        window.addEventListener('error', function (e) {
+            var img = e.target;
+            if (!img || img.tagName !== 'IMG' || img.getAttribute('data-retried')) return;
+            img.setAttribute('data-retried', '1');
+            var src = img.getAttribute('src');
+            if (!src) return;
+            setTimeout(function () { img.src = src + (src.indexOf('?') > -1 ? '&' : '?') + 'r=' + Date.now(); }, 1200);
+        }, true);
+    </script>
 </head>
 
 <body>
@@ -74,7 +85,7 @@
         <div class="container">
             <div class="about-content">
                 <div class="about-image">
-                    <img src="IMG_2357.jpg" alt="Headshot of Daniel Romeyn" loading="lazy">
+                    <img src="IMG_2357.jpg" alt="Headshot of Daniel Romeyn" width="350" height="350" decoding="async">
                 </div>
                 <div class="about-text">
                     <h3>About Me</h3>
@@ -97,7 +108,7 @@
             <h2>Career</h2>
             <div class="brand-logos">
                 <div class="brand-item">
-                    <img src="Xfinity-logo.png" alt="Xfinity Logo" loading="lazy">
+                    <img src="Xfinity-logo.png" alt="Xfinity Logo" decoding="async">
                     <p>Xfinity</p>
                 </div>
             </div>
@@ -154,7 +165,7 @@
                     
                     <div class="project-card">
                         <div class="image-container">
-                            <img src="sv-today-desktop.jpg" alt="Stat Verdict AI loot analyzer, current production scanner" loading="lazy">
+                            <img src="sv-today-desktop.jpg" alt="Stat Verdict AI loot analyzer, current production scanner" decoding="async">
                         </div>
                         <h3>Stat Verdict &#8212; AI Loot Analyzer</h3>
                         <p class="role">Role: Lead Product Designer & Developer</p>
@@ -170,7 +181,7 @@
 
                     <div class="project-card">
                         <div class="image-container">
-                            <img src="fairway-image.jpg" alt="Fairway AI App Interface" loading="lazy">
+                            <img src="fairway-image.jpg" alt="Fairway AI App Interface" decoding="async">
                         </div>
                         <h3>Concept: Fairway &#8212; The AI Golf Concierge</h3>
                         <p class="role">Role: Lead Product Designer & Conversational Strategist</p>
@@ -185,7 +196,7 @@
                     
                     <div class="project-card">
                         <div class="image-container">
-                            <img src="device lights.jpg" alt="Xfinity Device Lights Project" loading="lazy">
+                            <img src="device%20lights.jpg" alt="Xfinity Device Lights Project" decoding="async">
                         </div>
                         <h3>Xfinity Device Lights</h3>
                         <p class="role">Role: Experience and Conversational Designer</p>
@@ -200,7 +211,7 @@
 
                     <div class="project-card">
                         <div class="image-container">
-                            <img src="WIMFW.jpg" alt="Xfinity Inclement Weather Alerts" loading="lazy">
+                            <img src="WIMFW.jpg" alt="Xfinity Inclement Weather Alerts" decoding="async">
                         </div>
                         <h3>Xfinity Inclement Weather Alerts</h3>
                         <p class="role">Role: Lead Message Experience Designer</p>
@@ -215,7 +226,7 @@
 
                     <div class="project-card">
                         <div class="image-container">
-                            <img src="single home.jpg" alt="Single-Home Network Impairment Experience" loading="lazy">
+                            <img src="single%20home.jpg" alt="Single-Home Network Impairment Experience" decoding="async">
                         </div>
                         <h3>Single-Home Network Impairment Experience</h3>
                         <p class="role">Role: UX Designer - Creation, Testing & Scaling</p>
@@ -230,7 +241,7 @@
 
                     <div class="project-card">
                         <div class="image-container">
-                            <img src="XOC.jpg" alt="Xfinity On Campus Project" loading="lazy">
+                            <img src="XOC.jpg" alt="Xfinity On Campus Project" decoding="async">
                         </div>
                         <h3>Xfinity On Campus</h3>
                         <p class="role">Role: UX Designer, Conversational Designer</p>
@@ -300,7 +311,7 @@
             <h3 id="modal-project-title"></h3>
             <p id="modal-project-role"></p>
             <div class="modal-project-image-container">
-                <img id="modal-project-image" src="" alt="Project Image">
+                <img id="modal-project-image" alt="Project Image">
             </div>
             <p id="modal-project-description"></p>
             <div id="modal-project-tags" class="project-tags"></div>

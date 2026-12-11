@@ -49,7 +49,7 @@ function initializePortfolio() {
                 tags: ['Conversational AI', 'Concept', 'UX Strategy', 'Service Design', 'Prototyping'],
             },
             'device-lights': {
-                image: 'device lights.jpg',
+                image: 'device%20lights.jpg',
                 tags: ['Conversational AI', 'User Flow', 'Problem Solving', 'Customer Support', 'AI Agent Design'],
             },
             'weather-alerts': {
@@ -57,7 +57,7 @@ function initializePortfolio() {
                 tags: ['UX Design', 'Messaging', 'IoT', 'User Trial', 'Service Design', 'Proactive Communication'],
             },
             'network-impairment': {
-                image: 'single home.jpg',
+                image: 'single%20home.jpg',
                 tags: ['Network Monitoring', 'Customer Experience', 'Telemetry', 'UX Design', 'Service Design', 'Scalable Solutions', 'Data-Driven Design'],
             },
             'xfinity-on-campus': {
