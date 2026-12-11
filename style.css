@@ -590,6 +590,34 @@ header .desktop-nav ul li a:hover::after {
     color: var(--dark-blue);
 }
 
+.project-card .project-origin {
+    -webkit-flex-grow: 0;
+    flex-grow: 0;
+    margin: 0;
+    padding: 15px var(--spacing-md) 0;
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--grey-text);
+}
+
+.project-card .project-origin span {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: #eef2fa;
+    color: var(--primary-color);
+    font-size: 0.68rem;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.project-card .project-origin + h3 {
+    padding-top: 6px;
+}
+
 .project-card .role {
     font-size: 0.95rem;
     color: var(--grey-text);
